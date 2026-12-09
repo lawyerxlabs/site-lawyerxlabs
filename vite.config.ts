@@ -70,7 +70,7 @@ export const COMPANY_ROUTE_META: RouteMeta[] = [
   {
     slug: "data-and-costs",
     title: "Your data & costs — LawyerLabs",
-    description: "Understand where your firm’s data lives, which AI services receive it, what you can export, and how software ownership separates from running costs.",
+    description: "Open-source-first tools, real exports, and clear economics: understand where your firm’s data lives, which AI services see it, and what it costs to leave.",
     image: "share-lawyerlab.png",
     imageWidth: 1200,
     imageHeight: 630,
@@ -79,7 +79,7 @@ export const COMPANY_ROUTE_META: RouteMeta[] = [
   {
     slug: "about",
     title: "About — LawyerLabs",
-    description: "Practical tools and supported setup for law firms of 3–10 lawyers bringing AI into their practice on their own terms.",
+    description: "Open-source-first legal tools and supported setup for law firms of 3–10 lawyers bringing AI into their practice on their own terms.",
     image: "share-lawyerlab.png",
     imageWidth: 1200,
     imageHeight: 630,
