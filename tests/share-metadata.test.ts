@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { applySurfaceMeta } from "../vite.config"
+import { applyRouteMeta, applySurfaceMeta, COMPANY_ROUTE_META } from "../vite.config"
 
 const pages = [
   { file: "index.html", title: "LawyerLabs — Practical tools for law firms", canonical: "https://lawyerxlabs.com/", image: "share-lawyerlab.png" },
@@ -50,5 +50,21 @@ describe("share metadata", () => {
     const png = readFileSync("public/share-signal.png")
     expect(png.readUInt32BE(16)).toBe(1200)
     expect(png.readUInt32BE(20)).toBe(630)
+  })
+
+  it.each(COMPANY_ROUTE_META)("emits per-route canonical and social metadata for /$slug/", (meta) => {
+    const html = applyRouteMeta(readFileSync("index.html", "utf8"), meta)
+    expect(html).toContain(`<title>${meta.title}</title>`)
+    expect(html).toContain(`<link rel="canonical" href="https://lawyerxlabs.com/${meta.slug}/" />`)
+    expect(html).toContain(`<meta property="og:url" content="https://lawyerxlabs.com/${meta.slug}/" />`)
+    expect(html).toContain(`<meta property="og:title" content="${meta.title}" />`)
+    expect(html).toContain(`<meta property="og:description" content="${meta.description}" />`)
+    expect(html).toContain(`<meta property="og:image" content="https://lawyerxlabs.com/${meta.image}" />`)
+    expect(html).toContain(`<meta property="og:image:width" content="${meta.imageWidth}" />`)
+    expect(html).toContain(`<meta property="og:image:height" content="${meta.imageHeight}" />`)
+    const png = readFileSync(`public/${meta.image}`)
+    expect(png.toString("ascii", 1, 4)).toBe("PNG")
+    expect(png.readUInt32BE(16)).toBe(meta.imageWidth)
+    expect(png.readUInt32BE(20)).toBe(meta.imageHeight)
   })
 })
