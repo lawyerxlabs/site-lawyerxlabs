@@ -87,8 +87,8 @@
   --ll-ease: cubic-bezier(.25, 1, .5, 1);
 
   /* ── Layout ── */
-  --ll-width-content: 880px;
-  --ll-width-app: 800px;
+  --ll-width-content: 960px;
+  --ll-width-app: 850px;
   --ll-width-wide: 1120px;
   --ll-width-narrow: 680px;
   --ll-gutter: 20px;

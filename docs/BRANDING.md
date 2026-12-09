@@ -1,6 +1,6 @@
 # LawyerLab brand guide
 
-**Status:** Active. This is the source of truth for customer-facing LawyerLab naming, positioning, voice, and product language.
+**Status:** Product-level reference. The owner-approved [LawyerLabs website messaging and structure](website-messaging-and-structure.md) supersedes conflicting company naming, audience, positioning, offering and setup direction below. The public company is LawyerLabs at `lawyerxlabs.com`; the historical LawyerLab workspace and its operational/legal scope remain distinct. This document does not establish commercial transfer or ownership facts.
 
 ## Brand
 

@@ -17,7 +17,6 @@ vi.mock("@/surface", async (importOriginal) => {
 })
 
 const ROUTES: [string, string][] = [
-  ["/about/", "About LawyerLab"],
   ["/example/", "Before and after"],
   ["/faq/", "Frequently asked questions"],
   ["/privacy/", "Privacy Policy"],

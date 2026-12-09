@@ -1,0 +1,12 @@
+# Static company site only: no Turnstile, auth or gateway. Run from this directory:
+#   docker compose up -d
+services:
+  web:
+    image: nginx:alpine
+    container_name: site-lawyerxlabs-web
+    ports:
+      - "127.0.0.1:7230:80"
+    volumes:
+      - ../../dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

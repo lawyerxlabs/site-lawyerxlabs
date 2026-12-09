@@ -26,6 +26,8 @@ For new or materially revised documents, record **Status**, **Scope/authority**,
 - [SMOKE-TEST.md](SMOKE-TEST.md) — post-deploy smoke test
 
 ## Design & branding
+- [website-review-fix-list.md](website-review-fix-list.md) — tracked responsiveness fixes and product-by-product messaging, evidence and navigation assessment
+- [website-messaging-and-structure.md](website-messaging-and-structure.md) — owner-approved LawyerLabs positioning, homepage copy direction and internal-page architecture (2026-12-08); product claims require verification
 - [BRANDING.md](BRANDING.md) — brand rules
 - [DESIGN.md](DESIGN.md) — design system
 - [ELEMENTS.md](ELEMENTS.md) — UI element reference
@@ -64,3 +66,5 @@ Retired records live in [archive/](archive/), e.g. [archive/0002-logto-auth-side
 ## Research
 - [research/datalab-pricing.md](research/datalab-pricing.md) — Datalab pricing review
 - [research/page-images-handoff.md](research/page-images-handoff.md) — page-images handoff notes
+
+- [Product demonstrations and capture boundaries](product-demonstrations.md)

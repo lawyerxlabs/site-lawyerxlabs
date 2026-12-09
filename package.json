@@ -8,6 +8,7 @@
     "test": "vitest run",
     "preview": "vite preview",
     "e2e": "playwright test e2e/a11y.spec.ts",
+    "e2e:company": "playwright test e2e/company.spec.ts",
     "e2e:upload": "node e2e/upload.mjs"
   },
   "dependencies": {

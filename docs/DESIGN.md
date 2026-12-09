@@ -379,3 +379,11 @@ File sizes, page counts, expiry times, confidence scores, span counts — all us
 - `docs/BRANDING.md` — naming, voice, copy rules, positioning, product architecture
 - `docs/TRUST-CLAIMS.md` — approved trust language with code-level evidence
 - `docs/DESIGN.md` — this file: tokens, structure, patterns
+
+## LawyerLabs company pages (2026-12-09)
+
+The company pages reuse the existing `--ll-*` tokens, Newsreader/Geist typography and shared buttons. [Website messaging and structure](website-messaging-and-structure.md) owns the current company content direction. The company shell uses a wrapping 2-row mobile header (brand + Get setup help on row 1, primary links on row 2), grouped Explore/Information footer columns above the scoped document-tool policy note, and a supported-setup path. Application layouts and document-processing commitments retain their own scope.
+
+The company homepage presents the five offerings through keyboard-accessible Radix tabs above a compact screenshot stage (360px max media height), with a direct link from each tab panel to its top-level `/<slug>/` detail page (`/linchpin/`, `/legalx/`, `/aliaser/`, `/lawlibrarymcp/`, `/draftsperson/`). The retired `/products/` prefix redirects to `/#products` (and `/products/<slug>/` redirects to `/<slug>/`). Each detail page uses three named image tabs without embedded video.
+
+Default layout widths: `--ll-width-content: 960px`, `--ll-width-app: 850px`, `--ll-width-wide: 1120px` and `--ll-width-narrow: 680px`. Company heroes and content sections follow the content token. Only the homepage closing band sits flush against the footer; inner company pages retain standard main bottom padding and footer spacing. Surface-specific overrides retain their own widths.

@@ -1,24 +1,270 @@
-import { Link } from "react-router-dom"
+import { Link, NavLink, useLocation, useNavigationType, useSearchParams } from "react-router-dom"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import { ArrowUpRight, BookOpen, FileKey2, Library, PanelsTopLeft, FilePenLine } from "lucide-react"
+import { surface } from "@/surface"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { PRODUCT_STORIES, type ProductId } from "@/lib/productStories"
 
-function CompanyShell({ children }: { children: React.ReactNode }) {
-  return <div className="app-shell">
+const offerings = Object.values(PRODUCT_STORIES)
+const productIcons = { linchpin: PanelsTopLeft, legalx: BookOpen, aliaser: FileKey2, lawlibrarymcp: Library, draftsperson: FilePenLine }
+
+// Document-tool policy/commitment routes belong to the LawyerLab surface; link to lawyerlab.ca from other surfaces.
+function DocumentToolLink({ path, children }: { path: string; children: ReactNode }) {
+  return surface.id === "lawyerlab" ? <Link to={path}>{children}</Link> : <a href={`https://lawyerlab.ca${path}`}>{children}</a>
+}
+
+// Company home and #products live at / on the lawyerlab surface and at lawyerxlabs.com from other surfaces.
+function CompanyHomeLink({ hash = "", className, ariaLabel, children }: { hash?: string; className?: string; ariaLabel?: string; children: ReactNode }) {
+  return surface.id === "lawyerlab"
+    ? <Link className={className} to={`/${hash}`} aria-label={ariaLabel}>{children}</Link>
+    : <a className={className} href={`https://lawyerxlabs.com/${hash}`} aria-label={ariaLabel}>{children}</a>
+}
+
+const pageTitles: Record<string, string> = {
+  "/": "Practical tools for law firms", "/linchpin": "LinchPin",
+  "/legalx": "LegalX", "/draftsperson": "Draftsperson", "/aliaser": "Aliaser", "/lawlibrarymcp": "LawLibraryMCP",
+  "/launchmcp": "LaunchMCP", "/lawyerlab": "LawyerLab", "/mcp": "MCP",
+  "/data-and-costs": "Your data & costs", "/setup": "Get setup help", "/about": "About",
+}
+
+const productPaths = new Set(["/linchpin", "/legalx", "/draftsperson", "/aliaser", "/lawlibrarymcp", "/launchmcp", "/lawyerlab", "/mcp"])
+
+function CompanyShell({ children, home = false, titleOverride }: { children: ReactNode; home?: boolean; titleOverride?: string }) {
+  const { pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+  const mainRef = useRef<HTMLElement>(null)
+  const normalizedPath = pathname.replace(/\/+$/, "").toLowerCase() || "/"
+  const productsSection = productPaths.has(normalizedPath) || (normalizedPath === "/" && hash === "#products")
+  const title = `${titleOverride ?? pageTitles[normalizedPath] ?? "Products"} — LawyerLabs`
+  useEffect(() => {
+    document.title = title
+    return () => { document.title = surface.name }
+  }, [title])
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView()
+        const focusTarget = target.querySelector<HTMLElement>("h2, h1") ?? target
+        focusTarget.tabIndex = -1
+        focusTarget.focus({ preventScroll: true })
+        return
+      }
+    }
+    if (navigationType !== "PUSH") return
+    const heading = mainRef.current?.querySelector("h1")
+    if (heading) {
+      heading.tabIndex = -1
+      window.scrollTo(0, 0)
+      heading.focus({ preventScroll: true })
+    }
+  }, [pathname, hash, navigationType])
+  return <div className="app-shell company-site">
+    <a className="company-skip-link" href="#main">Skip to main content</a>
     <header className="site-header">
-      <Link className="brand" to="/" aria-label="LawyerLabs home"><strong>LawyerLabs</strong></Link>
-      <nav className="site-nav" aria-label="Primary"><Link to="/products/">Products</Link><Link to="/playground/">Playground</Link></nav>
+      <CompanyHomeLink className="brand" ariaLabel="LawyerLabs home"><strong>LawyerLabs</strong></CompanyHomeLink>
+      <nav className="site-nav" aria-label="Primary">
+        <CompanyHomeLink hash="#products" className={productsSection ? "active" : undefined}>Products</CompanyHomeLink>
+        <NavLink to="/data-and-costs/">Your data &amp; costs</NavLink>
+        <NavLink to="/about/">About</NavLink>
+      </nav>
+      <NavLink to="/setup/" className={({ isActive }) => `company-setup-link${isActive ? " active" : ""}`}>Get setup help</NavLink>
     </header>
-    <main className="landing-main">{children}</main>
-    <footer className="landing-footer"><p>LawyerLabs helps bring relevant information into view before people decide.</p><nav className="site-footer-nav" aria-label="Footer"><Link to="/products/">Products</Link><Link to="/playground/">Playground</Link></nav></footer>
+    <main ref={mainRef} id="main" tabIndex={-1} className={`landing-main${home ? " company-home-main" : ""}`}>{children}</main>
+    <footer className="landing-footer company-footer">
+      <div className="company-footer-brand">
+        <CompanyHomeLink className="brand">LawyerLabs</CompanyHomeLink>
+        <p>Practical tools. Supported setup. Your professional judgment.</p>
+      </div>
+      <div className="company-footer-groups">
+        <nav className="company-footer-group" aria-label="Explore">
+          <p className="company-footer-heading">Explore</p>
+          <CompanyHomeLink hash="#products">Products</CompanyHomeLink>
+          <Link to="/data-and-costs/">Your data &amp; costs</Link>
+          <Link to="/about/">About</Link>
+          <Link to="/setup/">Get setup help</Link>
+        </nav>
+        <nav className="company-footer-group" aria-label="Information">
+          <p className="company-footer-heading">Information</p>
+          <DocumentToolLink path="/privacy/">Document tool privacy</DocumentToolLink>
+          <DocumentToolLink path="/terms/">Document tool terms</DocumentToolLink>
+          <DocumentToolLink path="/commitments/">Document tool commitments</DocumentToolLink>
+        </nav>
+      </div>
+      <p className="company-policy-note">The linked privacy, terms and commitments pages cover the LawyerLab document tool. Applicable terms and data handling for each product are confirmed during setup.</p>
+    </footer>
   </div>
 }
 
-export function CompanyHome() {
-  return <CompanyShell><section className="intro"><p className="eyebrow">LawyerLabs</p><h1>Technology that supports better decisions</h1><p className="lede">LawyerLabs gives professionals, educators and organizations access to AI applications and tools that help bring relevant information into view before they decide.</p><h2>Products</h2><ul><li><Link to="/products/">LawyerLab</Link></li><li><Link to="/products/mcp/">Launch MCP</Link></li></ul></section></CompanyShell>
+function ProductShowcase() {
+  return <Tabs defaultValue="linchpin" className="product-showcase">
+    <TabsList aria-label="Explore products" className="showcase-tabs showcase-products">
+      {offerings.map(story => {
+        const Icon = productIcons[story.slug]
+        return <TabsTrigger key={story.slug} value={story.slug} className="showcase-tab"><span className="showcase-tab-heading"><Icon size={18} aria-hidden="true" /><span className="showcase-tab-title">{story.name}</span></span><span className="showcase-tab-category">{story.category}</span></TabsTrigger>
+      })}
+    </TabsList>
+    {offerings.map(story => <TabsContent key={story.slug} value={story.slug} className="showcase-panel">
+      <div className="showcase-heading">
+        <h3>{story.headline}</h3>
+        <Link className="showcase-product-link" to={`/${story.slug}/`}>
+          {story.slug === "lawlibrarymcp" ? "Explore your firm’s library" : `Explore ${story.name}`} <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+      <figure className="showcase-figure"><a href={`/product-media/${story.slug}/${story.shots[0].file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open screenshot: ${story.shots[0].caption}`}><img src={`/product-media/${story.slug}/${story.shots[0].file}`} alt={story.shots[0].caption} width="1440" height="1000" /></a></figure><p className="product-evidence">{story.evidence}</p>
+    </TabsContent>)}
+  </Tabs>
 }
 
-export function Products() {
-  return <CompanyShell><section className="intro"><h1>Products</h1><ul><li><Link to="/products/">LawyerLab</Link> <span>Status: unknown</span></li><li><Link to="/products/mcp/">Launch MCP</Link> <span>Status: unknown</span></li></ul></section></CompanyShell>
+function ProductDemonstration({ id, value, onValueChange }: { id: ProductId; value: string; onValueChange: (value: string) => void }) {
+  const story = PRODUCT_STORIES[id]
+  return <Tabs key={id} value={value} onValueChange={onValueChange} className="product-showcase">
+    <TabsList aria-label={`${story.name} demonstration`} className="showcase-tabs showcase-views">
+      {story.shots.map(shot => <TabsTrigger key={shot.file} value={shot.file} className="showcase-tab"><span className="showcase-tab-title">{shot.tab}</span></TabsTrigger>)}
+    </TabsList>
+    {story.shots.map(shot => <TabsContent key={shot.file} value={shot.file} className="showcase-panel"><figure className="showcase-figure"><a href={`/product-media/${id}/${shot.file}`} target="_blank" rel="noopener noreferrer" aria-label={`Open screenshot: ${shot.caption}`}><img src={`/product-media/${id}/${shot.file}`} alt={shot.caption} width="1440" height="1000" /></a><figcaption>{shot.caption} <span>Open image for the full view.</span></figcaption></figure></TabsContent>)}
+  </Tabs>
+}
+
+function SetupLink({ product, children = "Talk about setup" }: { product?: string; children?: ReactNode }) {
+  return <Button asChild><Link to={product ? `/setup/?product=${product}` : "/setup/"}>{children}</Link></Button>
+}
+
+function CostStatement() {
+  return <p>Our model is to keep core functionality usable without a mandatory monthly LawyerLabs subscription. Hosting and AI usage can carry ongoing charges. Setup, maintenance, support and optional additions may cost extra.</p>
+}
+
+function PageIntro({ eyebrow, title, media, children }: { eyebrow: string; title: string; media?: ReactNode; children: ReactNode }) {
+  return <section className={`company-hero landing-hero${media ? " company-hero--split" : ""}`}>
+    <div className="company-hero-copy"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><div className="lede">{children}</div></div>
+    {media && <div className="company-hero-media">{media}</div>}
+  </section>
+}
+
+const cabinetVisual = <img
+  className="company-cabinet-art"
+  src="/product-media/filing-cabinet.webp"
+  alt="A deep-navy four-drawer filing cabinet with its top drawer open, revealing neatly organized cream and pale-blue folders, and a brass key in the lock."
+  width="543"
+  height="853"
+/>
+
+export function CompanyHome() {
+  return <CompanyShell home><div className="company-home">
+    <div className="company-hero-band">
+      <section className="company-hero company-hero--split landing-hero">
+        <div className="company-hero-copy">
+          <p className="eyebrow">Practical tools for law firms</p>
+          <h1>Stop renting your filing cabinet. <span>Bring AI into your practice on your terms.</span></h1>
+          <p className="lede">Tools for practice management, legal research and document preparation—with supported setup for your firm.</p>
+          <p className="company-hero-detail">Choose where your data lives, understand which AI services receive it, and know what it costs to keep your tools running.</p>
+          <div className="landing-cta"><Button asChild><a href="#products">Explore products</a></Button><Button asChild variant="secondary"><Link to="/setup/">Talk about setup</Link></Button></div>
+          <p className="company-audience">Built around the needs of firms with 3–10 lawyers.</p>
+        </div>
+        <div className="company-hero-media">{cabinetVisual}</div>
+      </section>
+    </div>
+    <section className="company-section company-thesis landing-section">
+      <p className="eyebrow">A different model</p>
+      <h2>Build IP your firm owns—not another rising subscription.</h2>
+      <p>Most legal software asks your firm to rent access to its own work. Per-seat fees climb every year, useful capabilities move behind higher tiers, and the templates, workflows and institutional knowledge your team refines end up tied to someone else’s platform.</p>
+      <p>LawyerLabs takes a different path: running practical tools on a server your firm controls so your team can accelerate everyday legal work without locking its future into a vendor’s subscription model.</p>
+      <ul className="company-list company-thesis-list">
+        <li><strong>Own the IP you build:</strong> Your matters, precedents, clauses and structured workflows stay an asset of your firm, ready for your team and your chosen AI tools to draw on.</li>
+        <li><strong>Step off the per-seat treadmill:</strong> Run core practice and preparation tools on infrastructure your firm controls, keeping software ownership separate from hosting, AI usage and optional support.</li>
+        <li><strong>Hands-on setup in 2027:</strong> We are working directly with 5–10 law firms in 2027 to select, host and tailor these tools around how each practice actually works.</li>
+      </ul>
+    </section>
+    <section id="products" className="company-section landing-section"><p className="eyebrow">Tools for the work</p><h2>What would you like to work on?</h2><p>Start with a task your firm needs to complete. Explore the tool, its limits and the setup it would need.</p><ProductShowcase /></section>
+    <section className="company-section company-tint landing-section"><p className="eyebrow">Your firm stays in the picture</p><h2>Stay in control as you adopt AI.</h2><div className="company-control-grid">
+      <div><h3>Where does the data live?</h3><p>Our approach favours tools your firm can run on a server it controls, with open-source software where possible.</p></div>
+      <div><h3>Which AI services see it?</h3><p>Understand what leaves the server and which services receive it before bringing a tool into client work.</p></div>
+      <div><h3>What can you take with you?</h3><p>Check export options, licences and access before adopting a tool, so you understand what changing tools would involve.</p></div>
+    </div><p>Hosting, connections and export options vary by product. We work through those choices during setup.</p><Link to="/data-and-costs/">Explore your data and cost choices →</Link></section>
+    <section className="company-section landing-section"><p className="eyebrow">A clearer cost model</p><h2>Understand the ongoing costs.</h2><CostStatement /><p>You should know what the software includes, what it needs to run and what support you’re choosing.</p><Link to="/data-and-costs/#costs">See how the costs fit together →</Link></section>
+    <section className="company-closing"><p className="eyebrow">Supported setup across the tools</p><h2>Start with one useful tool.</h2><p>Tell us which tool you’re considering and how your team handles that work today. We’ll talk through the setup for your firm.</p><SetupLink /></section>
+  </div></CompanyShell>
+}
+
+function ProductStoryPage({ id }: { id: ProductId }) {
+  const [demonstration, setDemonstration] = useState<string>(PRODUCT_STORIES[id].shots[0].file)
+  const story = PRODUCT_STORIES[id]
+  const primaryHref = story.primaryHref
+  const externalOrHash = primaryHref.startsWith("#") || primaryHref.startsWith("https://")
+  const primary = <Button asChild>{externalOrHash ? <a href={primaryHref} onClick={primaryHref.startsWith("#") ? () => setDemonstration(story.shots[0].file) : undefined}>{story.primaryLabel}</a> : <Link to={primaryHref}>{story.primaryLabel}</Link>}</Button>
+  return <CompanyShell>
+    <PageIntro eyebrow={`${story.task} · ${story.status}`} title={story.name} media={id === "linchpin" ? cabinetVisual : undefined}>
+      <p className="product-promise">{story.headline}</p><p>{story.deck}</p>
+      <div className="landing-cta">{primary}{id !== "lawlibrarymcp" && <Button asChild variant="secondary"><Link to={`/setup/?product=${id}`}>{story.setupLabel}</Link></Button>}</div>
+    </PageIntro>
+    <section className="company-section landing-section"><h2>{story.problemTitle}</h2><p>{story.problem}</p></section>
+    <section id="walkthrough" className="company-section landing-section">
+      <p className="eyebrow">{id === "lawlibrarymcp" ? "How it works" : "A closer look"}</p>
+      <h2>{id === "lawlibrarymcp" ? "How your firm’s library works." : "See the work, step by step."}</h2>
+      <p className="product-evidence">{story.evidence}</p>
+      <ProductDemonstration id={id} value={demonstration} onValueChange={setDemonstration} />
+    </section>
+    <section className="company-section company-tint landing-section"><h2>{id === "lawlibrarymcp" ? "Scope a useful first library." : "Start with one useful task."}</h2>
+      <ol className="product-steps">{story.steps.map(step => <li key={step}>{step}</li>)}</ol><p><strong>{story.payoff}</strong></p>
+    </section>
+    <section className="company-section company-tint landing-section"><h2>{story.controlTitle}</h2>{story.controls.map(text => <p key={text}>{text}</p>)}{id === "aliaser" && <p><DocumentToolLink path="/commitments/">Read the document tool’s processing commitments →</DocumentToolLink></p>}{id === "linchpin" && <CostStatement />}</section>
+    <section className="company-section landing-section"><h2>{id === "lawlibrarymcp" ? "Discuss the library your firm wants to use." : "Explore the tool. Talk through the setup."}</h2><p>Start with the work your firm wants to complete. Agree access, responsibilities and costs before bringing a tool into client work.</p><div className="landing-cta">{primary}{id !== "lawlibrarymcp" && <Button asChild variant="secondary"><Link to={`/setup/?product=${id}`}>{story.setupLabel}</Link></Button>}</div></section>
+  </CompanyShell>
+}
+
+export function LinchPinPage() { return <ProductStoryPage id="linchpin" /> }
+export function LegalXPage() { return <ProductStoryPage id="legalx" /> }
+export function AliaserPage() { return <ProductStoryPage id="aliaser" /> }
+export function LawLibraryPage() { return <ProductStoryPage id="lawlibrarymcp" /> }
+export function DraftspersonPage() { return <ProductStoryPage id="draftsperson" /> }
+
+export function DataAndCosts() {
+  return <CompanyShell><PageIntro eyebrow="Understand the choices" title="Your data. Your choices. Your running costs."><p>Before adopting a tool, understand where the information goes, what the firm controls and what it takes to keep the tool running.</p></PageIntro>
+    <section className="company-section landing-section"><h2>Where will your firm’s data live?</h2><p>Our approach favours open-source software where possible and tools a firm can run on a server it controls. That may be a rented server; it does not have to be a machine in your office.</p><p>Availability varies by product. A public demo or hosted connection does not establish that the same service is available on your server. Confirm the actual deployment and licence before setup.</p></section>
+    <section className="company-section company-tint landing-section"><h2>What reaches an AI service?</h2><p>A firm-hosted tool may still send selected information to an external AI provider. Identify which provider receives a request, what it contains, and which terms apply. Hosting location alone does not answer those questions.</p><p>Review document permissions, user access, logs, backups and retention as part of your setup. Aliaser’s <DocumentToolLink path="/commitments/">document-processing commitments</DocumentToolLink> describe that workflow; they are not guarantees for every product.</p></section>
+    <section className="company-section landing-section"><h2>What can you take when you leave?</h2><p>Check which documents, records and settings you can export, in which formats, and what another tool can read. Understand any licence or third-party dependency that affects continued use.</p><p>Export and exit arrangements should be clear before your firm commits. We do not promise identical portability across all products.</p></section>
+    <section id="costs" className="company-section company-tint landing-section"><h2>Separate the software from its running costs.</h2><CostStatement /><dl className="company-costs"><div><dt>Core software</dt><dd>Confirm what the chosen version and licence include without an ongoing LawyerLabs subscription.</dd></div><div><dt>Hosting and AI usage</dt><dd>Servers, storage and AI providers may charge ongoing or usage-based fees.</dd></div><div><dt>Setup and optional services</dt><dd>Agree the scope and cost of installation, maintenance, support or additions before proceeding.</dd></div></dl><p>Open source does not mean there are no running costs, and optional paid services do not need to become a condition of using the core tools.</p></section>
+    <section className="company-section landing-section"><h2>Work through the choices for one tool.</h2><p>Start with the product you’re considering. We’ll discuss the setup, the information it handles and the responsibilities your firm would retain.</p><SetupLink>Ask about your setup</SetupLink></section>
+  </CompanyShell>
+}
+
+export function SetupPage() {
+  const [params] = useSearchParams()
+  const product = offerings.find(item => item.slug === params.get("product"))
+  return <CompanyShell><PageIntro eyebrow="Supported setup" title="Start with one useful tool."><p>You do not have to work out the setup alone. Tell us about the work your firm wants to improve and the tool you’re considering.</p></PageIntro>
+    <section className="company-section landing-section"><h2>{product ? `Let’s talk about ${product.name}.` : "Choose the work to start with."}</h2><p>Supported setup is part of the LawyerLabs offer across LinchPin, LegalX, Aliaser, LawLibraryMCP and the Draftsperson beta. The conversation helps establish fit, current availability and what your firm would need.</p><ul className="company-list"><li>The task your lawyers want to complete more efficiently.</li><li>Your current tools, firm size and who will use the product.</li><li>Your hosting preferences and which AI services you are willing to use.</li><li>Who will handle access, backups, updates and support.</li></ul><p>You can describe the work without sending client files or confidential precedents.</p></section>
+    <section className="company-section company-tint landing-section"><h2>Agree the scope before setup.</h2><p>We’ll work through the selected product, responsibilities, deliverables and costs before work begins. Availability, timing and ongoing support are agreed for the particular setup.</p><p>Setup support concerns the selected products. It does not promise custom development, a managed service or an ongoing support contract.</p><Link to="/data-and-costs/">Understand data and running costs →</Link></section>
+    <section id="schedule" className="company-section landing-section"><h2>Schedule a call</h2><div className="company-contact-placeholder"><p className="eyebrow">Online scheduling coming soon</p><p>Call booking will be available here shortly.</p><p>Please do not submit client information or confidential documents.</p></div></section>
+  </CompanyShell>
+}
+
+export function AboutCompany() {
+  return <CompanyShell><PageIntro eyebrow="About LawyerLabs" title="About LawyerLabs"><p>Practical tools and supported setup for law firms bringing AI into their work.</p></PageIntro>
+    <section className="company-section landing-section"><h2>Built around the realities of a smaller firm.</h2><p>In a firm of 3–10 lawyers, the people doing legal work often also make the technology decisions. A useful tool needs to fit the work, the budget and the firm’s responsibilities for its information.</p><p>LawyerLabs helps firms explore tools for practice management, research and preparation, then work through what adopting one would involve.</p></section>
+    <section className="company-section company-tint landing-section"><h2>A supported path to more control.</h2><p>We favour open-source software where possible, firm-controlled hosting and core tools that remain usable without a mandatory monthly LawyerLabs subscription.</p><p>The practical details matter: where data lives, which AI services receive it, what you can export, who maintains the system and which costs continue.</p><Link to="/data-and-costs/">Read about data and costs →</Link></section>
+    <section className="company-section landing-section"><h2>The lawyer’s judgment stays central.</h2><p>Tools can help organize work and bring useful information into view. The professional still checks the sources, reviews the output and decides what to use.</p><p>LawyerLabs provides products and product setup. Your firm remains responsible for its professional decisions.</p><div className="landing-cta"><Button asChild><CompanyHomeLink hash="#products">Explore products</CompanyHomeLink></Button><Button asChild variant="secondary"><Link to="/setup/">Talk about setup</Link></Button></div></section>
+  </CompanyShell>
+}
+
+export function CompanyNotFound() {
+  return <CompanyShell titleOverride="Page not found">
+    <PageIntro eyebrow="Page not found" title="This page isn’t here.">
+      <p>The link may have moved or been retired. Start from the LawyerLabs homepage or explore the current tools.</p>
+      <div className="landing-cta"><Button asChild><CompanyHomeLink hash="#products">Explore products</CompanyHomeLink></Button><Button asChild variant="secondary"><CompanyHomeLink>Go to homepage</CompanyHomeLink></Button></div>
+    </PageIntro>
+  </CompanyShell>
+}
+
+// Keep existing entry points distinct: the personal-library proposal is not the firm's precedent service.
+export function LaunchMCPPage() {
+  return <CompanyShell><PageIntro eyebrow="Personal knowledge library" title="LaunchMCP"><p>A personal knowledge library for you and your AI tools.</p></PageIntro><section className="company-section landing-section"><p>LaunchMCP focuses on capturing and organizing personal knowledge separately from firm-wide collections.</p><p>For a firm’s templates, clauses and contracts, see <Link to="/lawlibrarymcp/">LawLibraryMCP</Link>.</p><CompanyHomeLink hash="#products">Explore the current products →</CompanyHomeLink></section></CompanyShell>
+}
+
+export function LawyerLabPage() {
+  return <CompanyShell><PageIntro eyebrow="Document workspace" title="LawyerLab"><p>Explore bounded document workflows and review their output.</p></PageIntro><section className="company-section landing-section"><p>The workspace remains available at lawyerlab.ca. For document preparation, <Link to="/aliaser/">read about Aliaser</Link> and what to review before sharing a working copy.</p><p><a href="https://lawyerlab.ca/playground/">Open the playground</a></p></section></CompanyShell>
 }
 
 export function McpLanding() {
-  return <CompanyShell><section className="intro"><h1>Launch MCP</h1><p className="lede">Launch MCP helps connect legal workflows with model context protocol tools. Product details and availability: unknown.</p><Link to="/products/">View products</Link></section></CompanyShell>
+  return <CompanyShell><PageIntro eyebrow="Connections for AI tools" title="MCP tools"><p>Start with the information you want your AI assistant to use.</p></PageIntro><section className="company-section landing-section"><p><CompanyHomeLink hash="#products">Products</CompanyHomeLink></p><h2>Research or your firm’s precedents?</h2><p><Link to="/legalx/">LegalX</Link> connects compatible assistants to legal research tools. <Link to="/lawlibrarymcp/">LawLibraryMCP</Link> helps prepare and organize your firm’s precedent library.</p><p>For personal knowledge libraries, see <Link to="/launchmcp/">LaunchMCP</Link>.</p></section></CompanyShell>
 }

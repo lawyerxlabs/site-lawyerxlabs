@@ -1,0 +1,132 @@
+[
+  {
+    "id": "linchpin",
+    "name": "LinchPin",
+    "project": "media/product-demos",
+    "duration": 35,
+    "fps": 30,
+    "sound": "muted website demonstration",
+    "evidence": "Actual public-demo screens with fictional demo records. The captures show the workspace, matters and task board; they do not establish production readiness.",
+    "shots": [
+      {
+        "path": "public/product-media/linchpin/01-workspace.png",
+        "caption": "Start with the deadlines and work needing attention.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/linchpin/02-matters.png",
+        "caption": "Find the matter, its client and responsible lawyer.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/linchpin/03-tasks.png",
+        "caption": "See the next tasks and the stage of the work.",
+        "kind": "actual product capture"
+      }
+    ]
+  },
+  {
+    "id": "legalx",
+    "name": "LegalX",
+    "project": "media/product-demos/legalx",
+    "duration": 35,
+    "fps": 30,
+    "sound": "muted website demonstration",
+    "evidence": "Actual browser-app captures of research preparation and PrivacyGuard controls. A completed research response was not captured: live response verification remains outstanding.",
+    "shots": [
+      {
+        "path": "public/product-media/legalx/01-research-workspace.png",
+        "caption": "Choose the legal task you want to work on.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/legalx/02-research-question.png",
+        "caption": "Prepare a focused, fictional Ontario research question.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/legalx/03-privacy-controls.png",
+        "caption": "Review the request and its PrivacyGuard setting before sending.",
+        "kind": "actual product capture"
+      }
+    ]
+  },
+  {
+    "id": "aliaser",
+    "name": "Aliaser",
+    "project": "media/product-demos/aliaser",
+    "duration": 35,
+    "fps": 30,
+    "sound": "muted website demonstration",
+    "evidence": "Actual processing of the approved synthetic-redaction.pdf fixture through the public document workflow. Screens show the selected input, working copy and replacement report. No real client document was used.",
+    "shots": [
+      {
+        "path": "public/product-media/aliaser/01-synthetic-input.png",
+        "caption": "Choose a fictional PDF for the demonstration.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/aliaser/02-working-copy.png",
+        "caption": "Inspect the real working copy, including the name that remains.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/aliaser/03-replacement-report.png",
+        "caption": "Read the report and compare it with the source.",
+        "kind": "actual product capture"
+      }
+    ]
+  },
+  {
+    "id": "lawlibrarymcp",
+    "name": "LawLibraryMCP",
+    "project": "media/product-demos/lawlibrarymcp",
+    "duration": 35,
+    "fps": 30,
+    "sound": "muted website demonstration",
+    "evidence": "Proposed service · Workflow illustrations using fictional material. These are not screenshots of implemented software or a completed retrieval.",
+    "shots": [
+      {
+        "path": "public/product-media/lawlibrarymcp/01-selected-precedents.png",
+        "caption": "Proposed example: select the firm’s reusable source material.",
+        "kind": "proposed illustration"
+      },
+      {
+        "path": "public/product-media/lawlibrarymcp/02-source-and-version.png",
+        "caption": "Proposed example: identify wording together with its source and version.",
+        "kind": "proposed illustration"
+      },
+      {
+        "path": "public/product-media/lawlibrarymcp/03-lawyer-review.png",
+        "caption": "Proposed example: the lawyer checks context before reusing a clause.",
+        "kind": "proposed illustration"
+      }
+    ]
+  },
+  {
+    "id": "draftsperson",
+    "name": "Draftsperson",
+    "project": "media/product-demos/draftsperson",
+    "duration": 35,
+    "fps": 30,
+    "sound": "muted website demonstration",
+    "evidence": "Actual beta-preview captures with fictional interview notes and a real protected generation. The interface is labelled DraftXSpace; Draftsperson is the public offering name. Authenticated production rollout remains pending.",
+    "shots": [
+      {
+        "path": "public/product-media/draftsperson/01-source-notes.png",
+        "caption": "The fictional interview note records the client’s uncertainty.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/draftsperson/02-review-instruction.png",
+        "caption": "Prepare an instruction to preserve uncertainty in a separate draft.",
+        "kind": "actual product capture"
+      },
+      {
+        "path": "public/product-media/draftsperson/03-draft-review.png",
+        "caption": "Review the actual generated preview before keeping or discarding it.",
+        "kind": "actual product capture"
+      }
+    ]
+  }
+]

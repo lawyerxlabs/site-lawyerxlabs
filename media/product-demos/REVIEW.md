@@ -1,0 +1,3 @@
+# Walkthrough review
+
+Reviewed 2026-12-09. Source-led, muted website walkthrough; 1920×1080, 35 seconds, five task-led beats. Actual LinchPin public-demo captures use fictional records. Snapshot contact sheet and the matter-list proof frame inspected before render. Lint, runtime, layout and contrast checks pass. The silent-film warning is intentional for an embedded muted demonstration; no sound is claimed. Cropped UI is intentional to enlarge the task area; full screenshots remain available on the page. No cursor or completed action is fabricated. Delivery verified with ffprobe: 35 seconds, 1920×1080, 30 fps. A frame decoded from the final MP4 at 24.5 seconds was visually inspected.

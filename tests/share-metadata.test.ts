@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { applySurfaceMeta } from "../vite.config"
 
 const pages = [
-  { file: "index.html", title: "LawyerLabs — AI tools for better decisions", canonical: "https://lawyerxlabs.com/", image: "share-lawyerlab.png" },
+  { file: "index.html", title: "LawyerLabs — Practical tools for law firms", canonical: "https://lawyerxlabs.com/", image: "share-lawyerlab.png" },
   { file: "playground/index.html", title: "Playground — LawyerLab", canonical: "https://lawyerlab.ca/playground/", image: "share-playground.png" },
 ]
 

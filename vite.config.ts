@@ -20,7 +20,7 @@ export function applySurfaceMeta(html: string, surface: string) {
     .replaceAll("https://lawyerxlabs.com/", "https://lab.signallawyers.ca/")
     .replaceAll("https://lawyerlab.ca/", "https://lab.signallawyers.ca/")
     .replace(/<meta property="og:site_name" content="[^"]*" \/>/, '<meta property="og:site_name" content="Signal Lawyers" />')
-    .replaceAll("LawyerLab", "Signal Lawyers")
+    .replace(/LawyerLabs?/g, "Signal Lawyers")
 }
 
 export default defineConfig(({ mode }) => {

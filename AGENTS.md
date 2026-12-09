@@ -70,3 +70,7 @@ Gotchas: tests spying on `fetch` see `/v1/workflows` as an extra call; result en
 - `.gitignore` bans `*.pdf` / `*.docx`; the two synthetic fixtures in `tests/fixtures/` are force-added. New fixtures need `git add -f` — never commit real client documents.
 - The upstream service is the deployed tool-parse docker stack; contract behavior is verified against it, not against `docs/CONTRACT.md` in the tool-parse repo (which describes the conversion pipeline, not the gateway HTTP API).
 - `index.html` still has the inherited "Tool Parse" title — rename carefully; the app copy in `src/` already says LawLabs.
+
+## Codebase memory
+
+At the start of each chat, use the codebase-memory MCP to orient to this project when available. If it is unavailable, continue with the repository files.
