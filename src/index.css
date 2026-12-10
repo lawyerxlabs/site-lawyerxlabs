@@ -539,6 +539,29 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
 .company-costs { display: grid; gap: 20px; margin-top: 28px; }
 .company-costs dt { color: var(--ll-primary); font-weight: 650; }
 .company-costs dd { margin: 6px 0 0; color: var(--ll-ink-2); line-height: 1.75; }
+
+/* Renting vs. owning comparison table (homepage Section 5). */
+.company-compare-wrap { margin-top: 28px; border: 1px solid var(--ll-hairline); border-radius: 12px; overflow: hidden; background: var(--background); }
+.company-compare { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--ll-step-1); line-height: 1.65; }
+.company-compare th, .company-compare td { padding: 16px 20px; vertical-align: top; border-bottom: 1px solid var(--ll-hairline); }
+.company-compare tbody tr:last-child th, .company-compare tbody tr:last-child td { border-bottom: 0; }
+.company-compare thead th { background: var(--ll-surface); color: var(--ll-ink); font-size: var(--ll-step-0); font-weight: 700; letter-spacing: .02em; }
+.company-compare thead th.company-compare-own { background: var(--ll-primary); color: var(--primary-foreground); }
+.company-compare tbody th { width: 22%; color: var(--ll-primary); font-weight: 650; background: var(--background); }
+.company-compare tbody td { width: 39%; color: var(--ll-ink-2); }
+.company-compare tbody td.company-compare-own { background: var(--ll-info-surface); color: var(--ll-ink); font-weight: 500; }
+.company-compare-note { margin: 18px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.65; }
+@media (max-width: 720px) {
+  .company-compare-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .company-compare, .company-compare tbody { display: block; }
+  .company-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .company-compare tbody tr { display: block; margin-bottom: 16px; border: 1px solid var(--ll-hairline); border-radius: 10px; overflow: hidden; background: var(--background); }
+  .company-compare tbody tr:last-child { margin-bottom: 0; }
+  .company-compare tbody th, .company-compare tbody td { display: block; width: auto; padding: 12px 16px; }
+  .company-compare tbody th { background: var(--ll-surface); font-size: var(--ll-step-1); }
+  .company-compare tbody td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: var(--ll-step--1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ll-ink-3); }
+  .company-compare tbody td.company-compare-own::before { color: var(--ll-primary); }
+}
 .company-contact-placeholder { padding: 28px; border: 1px dashed var(--ll-rule); border-radius: 10px; background: var(--ll-surface); color: var(--ll-ink-2); line-height: 1.75; }
 .company-contact-placeholder .eyebrow { margin-bottom: 0; }
 .company-site code { overflow-wrap: anywhere; font-family: var(--ll-font-mono); font-size: var(--ll-step-1); }

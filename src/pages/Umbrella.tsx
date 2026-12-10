@@ -100,13 +100,13 @@ const systemSteps = [
   {
     num: "01",
     title: "Build your library.",
-    body: "Your precedents, clauses and case law, organized so your AI tools can use them.",
+    body: "Your precedents, clauses and case law, organized as a private firm library your AI tools can draw on.",
     primaryTo: "/lawlibrarymcp/",
-    primaryLabel: "Explore LawLibraryMCP",
+    primaryLabel: "Explore LawLibrary",
     secondaryTo: "/legalx/",
     secondaryLabel: "See LegalX on case law",
     image: "/product-media/lawlibrarymcp/01-selected-precedents.png",
-    imageAlt: "LawLibraryMCP workflow overview showing selected firm templates, clauses and source contracts.",
+    imageAlt: "LawLibrary workflow overview showing selected firm templates, clauses and source contracts.",
   },
   {
     num: "02",
@@ -185,6 +185,57 @@ const cabinetVisual = <img
   height="853"
 />
 
+const modelComparison = [
+  {
+    dimension: "Who owns the asset",
+    renting: "Your templates and workflows sit inside a vendor’s platform.",
+    owning: "Your precedents, files and open-source tools live on your server.",
+  },
+  {
+    dimension: "As you add lawyers",
+    renting: "Per-user software and AI seat fees compound every month.",
+    owning: "No per-seat software fees—adding a lawyer doesn’t multiply your licence bill.",
+  },
+  {
+    dimension: "AI choice",
+    renting: "Tied to the vendor’s bundled AI and markup.",
+    owning: "Connect whichever AI tools you approve; swap models anytime.",
+  },
+  {
+    dimension: "If you stop paying",
+    renting: "Access ends or migration becomes slow and expensive.",
+    owning: "Your server, files and core open-source software keep running.",
+  },
+  {
+    dimension: "What you actually pay",
+    renting: "Recurring per-seat subscriptions forever.",
+    owning: "One-time setup, direct server hosting, at-cost AI usage and optional support.",
+  },
+] as const
+
+function ModelComparison() {
+  return <div className="company-compare-wrap">
+    <table className="company-compare" aria-label="Renting per-seat legal SaaS versus owning your firm’s stack">
+      <thead>
+        <tr>
+          <th scope="col">Dimension</th>
+          <th scope="col">Renting per-seat legal SaaS + AI</th>
+          <th scope="col" className="company-compare-own">Owning your firm’s stack</th>
+        </tr>
+      </thead>
+      <tbody>
+        {modelComparison.map(row => (
+          <tr key={row.dimension}>
+            <th scope="row">{row.dimension}</th>
+            <td data-label="Renting per-seat legal SaaS + AI">{row.renting}</td>
+            <td data-label="Owning your firm’s stack" className="company-compare-own">{row.owning}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+}
+
 export function CompanyHome() {
   return <CompanyShell home><div className="company-home">
     <div className="company-hero-band">
@@ -192,8 +243,8 @@ export function CompanyHome() {
         <div className="company-hero-copy">
           <p className="eyebrow">Practical tools for law firms</p>
           <h1>Stop renting your filing cabinet.</h1>
-          <p className="lede">Choose where your files live, which AI reads them and what you pay.</p>
-          <p className="company-hero-detail">Tools for practice management, legal research and document preparation.</p>
+          <p className="lede">Own your firm’s data, precedents and AI workflows—not another rising subscription.</p>
+          <p className="company-hero-detail">Choose where your files live, which AI reads them and what you pay.</p>
           <div className="landing-cta"><Button asChild><a href="#products">Explore products</a></Button><Button asChild variant="secondary"><Link to="/setup/">Talk about setup</Link></Button></div>
           <p className="company-hero-payoff">Spend more time on the judgment only you can give.</p>
           <p className="company-audience">Built around the needs of firms with 3–10 lawyers.</p>
@@ -202,15 +253,15 @@ export function CompanyHome() {
       </section>
     </div>
     <section className="company-section company-thesis landing-section">
-      <p className="eyebrow">What changes for your firm</p>
-      <h2>Keep control of the practice you built.</h2>
-      <p>You went into practice to make your own calls. Yet more of those calls now sit with the software your firm relies on.</p>
-      <p>Many tools add another monthly bill. Your workflows come to depend on them, and moving your records out is slow and costly. So you stay, even when the price rises.</p>
-      <p>It doesn’t have to be this way. Your tools can run on a server you control, on open-source software your firm can adapt. Use them to find the authority, reuse the clause and prepare the document.</p>
+      <p className="eyebrow">Why ownership matters</p>
+      <h2>Your firm’s value lives in its know-how. Don’t build it inside someone else’s platform.</h2>
+      <p>Over years of practice, your firm builds an asset no competitor can copy: its precedents, clauses, past matters and way of working.</p>
+      <p>Most legal software asks you to move that asset inside a rented platform. Every month you pay per seat to access your own work—and the longer you stay, the harder and costlier it becomes to leave.</p>
+      <p>We build the opposite: open-source tools that run on a server your firm controls. Every precedent you organize and every workflow you refine stays on your balance sheet, not a vendor’s.</p>
       <ul className="company-list company-thesis-list">
-        <li><strong>Build on your firm’s know-how.</strong> Keep your precedents, clauses and templates organized in one place, so your team and the AI tools you choose can reuse them.</li>
-        <li><strong>Control your workflows.</strong> Set up your tools around how your firm works, not how a vendor thinks you should. Because the software is open source, it can be adapted as your practice changes.</li>
-        <li><strong>Control your data.</strong> Choose where your files live and which AI tools see them. Your records stay in standard formats you can export, so you can leave whenever you choose.</li>
+        <li><strong>Own your firm’s know-how.</strong> Turn your precedents, clauses and templates into a private asset your team—and whichever AI tools you choose—can draw on.</li>
+        <li><strong>Own your data.</strong> Keep client records in standard formats on infrastructure you control, with a clean exit whenever you choose.</li>
+        <li><strong>Own your workflows.</strong> Adapt open-source software to how your practice actually works, instead of reshaping your firm around a vendor’s roadmap.</li>
       </ul>
     </section>
     <section id="products" className="company-section landing-section">
@@ -220,17 +271,24 @@ export function CompanyHome() {
     </section>
     <section className="company-section company-tint landing-section">
       <p className="eyebrow">Our view</p>
-      <h2>Your practice runs on technology. It shouldn’t be stuck with it.</h2>
-      <p>Most legal software starts cheap and easy. Over time, your files, templates and habits move inside it. Then the price rises, the features change, and leaving costs more than staying. We think firms should be able to use any tool, and walk away from any tool.</p>
-      <p className="company-view-lead"><strong>This is the freedom you started your practice for.</strong></p>
+      <h2>AI is making generic legal work cheap. Your firm’s own work is what stays valuable.</h2>
+      <p>Any firm can buy the same off-the-shelf AI subscription. What separates a 5-lawyer practice from a commodity service is the body of work it has already built—its own clauses, strategies, past files and judgment.</p>
+      <p>If that knowledge lives inside a rented AI platform, you are paying per-seat rent forever to use your own work—and starting over if you ever leave.</p>
+      <p className="company-view-lead"><strong>Own the foundation. Swap the tools whenever better ones arrive.</strong></p>
       <ul className="company-list company-thesis-list">
-        <li>Your way of working survives a change of software.</li>
-        <li>You use the best tool for each job, not the one your data is stuck in.</li>
-        <li>You decide when your tools change.</li>
+        <li>Your precedents and matter history survive any change of AI model or vendor.</li>
+        <li>You pick the best tool for each job, not the one holding your files hostage.</li>
+        <li>You decide when your firm upgrades—and what it pays.</li>
       </ul>
       <p className="company-section-link"><Link to="/data-and-costs/">Explore your data and cost choices →</Link></p>
     </section>
-    <section className="company-section landing-section"><p className="eyebrow">A clearer cost model</p><h2>Understand the ongoing costs.</h2><CostStatement /><p>You should know what the software includes, what it needs to run and what support you’re choosing.</p><Link to="/data-and-costs/#costs">See how the costs fit together →</Link></section>
+    <section className="company-section landing-section">
+      <p className="eyebrow">Renting vs. owning</p>
+      <h2>Compare the two models.</h2>
+      <ModelComparison />
+      <p className="company-compare-note">Server hosting, external AI usage, and optional setup or maintenance are paid transparently and never bundled as a condition of keeping your data.</p>
+      <p className="company-section-link"><Link to="/data-and-costs/#costs">See how the costs fit together →</Link></p>
+    </section>
     <section className="company-closing"><p className="eyebrow">Ready to begin</p><h2>Start with step one.</h2><SetupLink>Schedule a call</SetupLink></section>
   </div></CompanyShell>
 }

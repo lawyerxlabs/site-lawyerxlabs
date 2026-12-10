@@ -101,16 +101,19 @@ describe("surface routes", () => {
     }
   })
 
-  it("presents the locked homepage hero, PAS section, 3-step system, Our view, and closing CTA", async () => {
+  it("presents the locked homepage hero, ownership thesis, 3-step system, AI moat view, Renting vs. owning table, and closing CTA", async () => {
     state.id = "lawyerlab"
     window.history.replaceState({}, "", "/")
     render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
     expect(document.querySelector("h1")?.textContent).toBe("Stop renting your filing cabinet.")
+    expect(document.body.textContent).toContain("Own your firm’s data, precedents and AI workflows—not another rising subscription.")
     expect(document.body.textContent).toContain("Choose where your files live, which AI reads them and what you pay.")
     expect(document.body.textContent).toContain("Spend more time on the judgment only you can give.")
-    expect(document.body.textContent).toContain("Keep control of the practice you built.")
+    expect(document.body.textContent).toContain("Your firm’s value lives in its know-how. Don’t build it inside someone else’s platform.")
     expect(document.body.textContent).toContain("Three steps, one system.")
-    expect(document.body.textContent).toContain("Your practice runs on technology. It shouldn’t be stuck with it.")
+    expect(document.body.textContent).toContain("AI is making generic legal work cheap. Your firm’s own work is what stays valuable.")
+    expect(document.body.textContent).toContain("Compare the two models.")
+    expect(document.querySelectorAll(".company-compare tbody tr")).toHaveLength(5)
     expect(document.body.textContent).toContain("Start with step one.")
     expect(document.body.textContent).toContain("3–10 lawyers")
     const nav = document.querySelector('nav[aria-label="Primary"]')!

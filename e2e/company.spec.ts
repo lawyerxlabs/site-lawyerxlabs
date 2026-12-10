@@ -45,12 +45,14 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
       expect(errors).toEqual([])
     })
 
-    test("homepage presents the 3-step system, decodes all screenshots, and meets the footer cleanly", async ({ page }) => {
+    test("homepage presents the ownership thesis, 3-step system, Renting vs. owning table, and meets the footer cleanly", async ({ page }) => {
       await page.goto("/", { waitUntil: "networkidle" })
       await expect(page.getByRole("heading", { name: "Stop renting your filing cabinet.", exact: true })).toBeVisible()
-      await expect(page.getByRole("heading", { name: "Keep control of the practice you built.", exact: true })).toBeVisible()
+      await expect(page.getByRole("heading", { name: "Your firm’s value lives in its know-how. Don’t build it inside someone else’s platform.", exact: true })).toBeVisible()
       await expect(page.getByRole("heading", { name: "Three steps, one system.", exact: true })).toBeVisible()
-      await expect(page.getByRole("heading", { name: "Your practice runs on technology. It shouldn’t be stuck with it.", exact: true })).toBeVisible()
+      await expect(page.getByRole("heading", { name: "AI is making generic legal work cheap. Your firm’s own work is what stays valuable.", exact: true })).toBeVisible()
+      await expect(page.getByRole("heading", { name: "Compare the two models.", exact: true })).toBeVisible()
+      await expect(page.locator(".company-compare tbody tr")).toHaveCount(5)
       await expect(page.locator(".system-step")).toHaveCount(3)
       for (const img of await page.locator("main img").all()) {
         await img.evaluate(el => (el as HTMLImageElement).decode())
