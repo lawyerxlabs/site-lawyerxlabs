@@ -27,7 +27,6 @@ describe("surface routes", () => {
   it.each([
     ["/legalx/", "LegalX"],
     ["/linchpin/", "LinchPin"],
-    ["/draftsperson/", "Draftsperson"],
     ["/aliaser/", "Aliaser"],
     ["/lawlibrarymcp/", "LawLibraryMCP"],
     ["/data-and-costs/", "Your data. Your choices. Your running costs."],
@@ -65,12 +64,12 @@ describe("surface routes", () => {
     await waitFor(() => expect(document.querySelector("h1")?.textContent).toBe("About LawyerLabs"))
   })
 
-  it("focuses the new heading and resets scroll when navigating from the homepage showcase to a product", async () => {
+  it("focuses the new heading and resets scroll when navigating from the homepage system to a product", async () => {
     state.id = "lawyerlab"
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
     window.history.replaceState({}, "", "/")
     render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
-    fireEvent.click(document.querySelector<HTMLAnchorElement>('.product-showcase a[href="/linchpin/"]')!)
+    fireEvent.click(document.querySelector<HTMLAnchorElement>('.system-process a[href="/linchpin/"]')!)
     await waitFor(() => expect(document.title).toBe("LinchPin — LawyerLabs"))
     expect(document.activeElement).toBe(document.querySelector("h1"))
     expect(scroll).toHaveBeenCalledWith(0, 0)
@@ -102,50 +101,44 @@ describe("surface routes", () => {
     }
   })
 
-  it("introduces the five offerings and routes visitors to products or supported setup", async () => {
+  it("presents the locked homepage hero, PAS section, 3-step system, Our view, and closing CTA", async () => {
     state.id = "lawyerlab"
     window.history.replaceState({}, "", "/")
     render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
-    expect(document.querySelector("h1")?.textContent).toBe("Stop renting your filing cabinet. Bring AI into your practice on your terms.")
+    expect(document.querySelector("h1")?.textContent).toBe("Stop renting your filing cabinet.")
+    expect(document.body.textContent).toContain("Choose where your files live, which AI reads them and what you pay.")
+    expect(document.body.textContent).toContain("Spend more time on the judgment only you can give.")
+    expect(document.body.textContent).toContain("Keep control of the practice you built.")
+    expect(document.body.textContent).toContain("Three steps, one system.")
+    expect(document.body.textContent).toContain("Your practice runs on technology. It shouldn’t be stuck with it.")
+    expect(document.body.textContent).toContain("Start with step one.")
     expect(document.body.textContent).toContain("3–10 lawyers")
     const nav = document.querySelector('nav[aria-label="Primary"]')!
     expect([...nav.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual(["/#products", "/data-and-costs/", "/about/"])
     expect(document.querySelector('header a.company-setup-link')).toHaveAttribute("href", "/setup/")
     expect(nav.querySelector('a[href="/playground/"]')).toBeNull()
-    expect(document.querySelectorAll('[role="tablist"][aria-label="Explore products"] [role="tab"]')).toHaveLength(5)
     expect(document.querySelector(".company-hero img")).toHaveAttribute("src", "/product-media/filing-cabinet.webp")
-    expect(document.querySelector(".product-showcase img")).toHaveAttribute("src", "/product-media/linchpin/01-workspace.png")
-    expect(document.querySelector('.product-showcase a[href="/linchpin/"]')).not.toBeNull()
+    expect(document.querySelectorAll(".system-step")).toHaveLength(3)
+    expect(document.querySelector('.system-process a[href="/lawlibrarymcp/"]')).not.toBeNull()
+    expect(document.querySelector('.system-process a[href="/legalx/"]')).not.toBeNull()
+    expect(document.querySelector('.system-process a[href="/aliaser/"]')).not.toBeNull()
+    expect(document.querySelector('.system-process a[href="/linchpin/"]')).not.toBeNull()
+    expect(document.querySelector('main a[href="/draftsperson/"]')).toBeNull()
     expect(document.querySelector('main a[href="/launchmcp/"]')).toBeNull()
     expect(document.querySelector('main a[href="/setup/"]')).not.toBeNull()
     expect(document.querySelector('footer nav[aria-label="Explore"]')).not.toBeNull()
     expect(document.querySelector('footer nav[aria-label="Information"]')).not.toBeNull()
-    expect(document.body.textContent).toContain("Hosting and AI usage can carry ongoing charges")
-  })
-
-  it("switches the homepage product stage with labelled tabs and links to each product page", () => {
-    state.id = "lawyerlab"
-    window.history.replaceState({}, "", "/")
-    render(<BrowserRouter><AppRoutes /></BrowserRouter>)
-    const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tablist"][aria-label="Explore products"] [role="tab"]')
-    expect(tabs).toHaveLength(5)
-    expect(tabs[0]).toHaveAttribute("aria-selected", "true")
-    fireEvent.mouseDown(tabs[4], { button: 0, ctrlKey: false })
-    expect(tabs[4]).toHaveAttribute("aria-selected", "true")
-    expect(document.querySelector(".product-showcase img")).toHaveAttribute("src", "/product-media/draftsperson/01-source-notes.png")
-    expect(document.querySelector('.product-showcase a[href="/draftsperson/"]')).not.toBeNull()
-    expect(document.querySelector(".product-showcase .landing-cta, .product-showcase .ll-button")).toBeNull()
     expect(document.querySelectorAll("main video")).toHaveLength(0)
   })
 
-  it.each(["/products", "/products/", "/Products/"])("redirects retired catalogue route %s to the homepage products section", async (path) => {
+  it.each(["/products", "/products/", "/Products/", "/draftsperson/", "/products/draftsperson/"])("redirects retired route %s to the homepage products section", async (path) => {
     state.id = "lawyerlab"
     const scrollIntoView = vi.fn()
     Element.prototype.scrollIntoView = scrollIntoView
     window.history.replaceState({}, "", path)
     render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
     await waitFor(() => expect(document.querySelector("output")?.textContent).toBe("/#products"))
-    expect(document.querySelector("h1")?.textContent).toBe("Stop renting your filing cabinet. Bring AI into your practice on your terms.")
+    expect(document.querySelector("h1")?.textContent).toBe("Stop renting your filing cabinet.")
     expect(scrollIntoView).toHaveBeenCalled()
   })
 
@@ -165,7 +158,6 @@ describe("surface routes", () => {
     ["/products/legalx/", "/legalx/"],
     ["/products/aliaser/", "/aliaser/"],
     ["/products/lawlibrarymcp/", "/lawlibrarymcp/"],
-    ["/products/draftsperson/", "/draftsperson/"],
     ["/products/launchmcp/", "/launchmcp/"],
     ["/products/lawyerlab/", "/lawyerlab/"],
     ["/products/mcp/", "/mcp/"],
@@ -176,7 +168,7 @@ describe("surface routes", () => {
     await waitFor(() => expect(document.querySelector("output")?.textContent).toBe(to))
   })
 
-  it.each(["linchpin", "legalx", "aliaser", "lawlibrarymcp", "draftsperson"])("provides three labelled image tabs for %s", id => {
+  it.each(["linchpin", "legalx", "aliaser", "lawlibrarymcp"])("provides three labelled image tabs for %s", id => {
     state.id = "lawyerlab"
     window.history.replaceState({}, "", `/${id}/`)
     render(<BrowserRouter><AppRoutes /></BrowserRouter>)
@@ -187,7 +179,6 @@ describe("surface routes", () => {
       expect(document.querySelector('main a[href="https://app.legalx.ca/"]')).not.toBeNull()
       expect(document.querySelector(".product-evidence")?.textContent).toContain("app.legalx.ca")
     }
-    if (id === "draftsperson") expect(document.querySelector(".company-hero")?.textContent).toContain("Beta")
     const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tablist"] [role="tab"]')
     for (const tab of Array.from(tabs)) {
       fireEvent.mouseDown(tab, { button: 0, ctrlKey: false })
@@ -196,8 +187,7 @@ describe("surface routes", () => {
       expect(document.querySelector(".product-showcase img")).toHaveAttribute("alt")
       expect(document.querySelector("main video")).toBeNull()
     }
-    if (id === "draftsperson") fireEvent.click(document.querySelector<HTMLAnchorElement>('.company-hero a[href="#walkthrough"]')!)
-    else fireEvent.mouseDown(tabs[0], { button: 0, ctrlKey: false })
+    fireEvent.mouseDown(tabs[0], { button: 0, ctrlKey: false })
     expect(tabs[0]).toHaveAttribute("aria-selected", "true")
   })
 
@@ -227,13 +217,6 @@ describe("surface routes", () => {
     await waitFor(() => expect(document.querySelector("h1")?.textContent).toBe("This page isn’t here."))
     expect(document.title).toBe("Page not found — LawyerLabs")
     expect(document.querySelector('main a[href="/#products"]')).not.toBeNull()
-  })
-
-  it("redirects legacy /products/mcp/ to /mcp/", async () => {
-    state.id = "lawyerlab"
-    window.history.replaceState({}, "", "/products/mcp/")
-    render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
-    await waitFor(() => expect(document.querySelector("output")?.textContent).toBe("/mcp/"))
   })
 
   it("redirects / to the playground for signal-lawyers", async () => {

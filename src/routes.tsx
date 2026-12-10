@@ -9,7 +9,7 @@ import { AccessPending, Login } from "./pages/Auth"
 import { surface } from "./surface"
 import { TierProvider } from "./lib/useTier"
 import type { WorkflowId } from "./lib/workflows"
-import { AboutCompany, AliaserPage, CompanyHome, CompanyNotFound, DataAndCosts, DraftspersonPage, LawLibraryPage, LegalXPage, LinchPinPage, LaunchMCPPage, LawyerLabPage, McpLanding, SetupPage } from "./pages/Umbrella"
+import { AboutCompany, AliaserPage, CompanyHome, CompanyNotFound, DataAndCosts, LawLibraryPage, LegalXPage, LinchPinPage, LaunchMCPPage, LawyerLabPage, McpLanding, SetupPage } from "./pages/Umbrella"
 
 function Mvp() {
   return <App />
@@ -23,7 +23,7 @@ export function AppRoutes() {
     <Route path="/legalx/" element={<LegalXPage />} />
     <Route path="/aliaser/" element={<AliaserPage />} />
     <Route path="/lawlibrarymcp/" element={<LawLibraryPage />} />
-    <Route path="/draftsperson/" element={<DraftspersonPage />} />
+    <Route path="/draftsperson/" element={<Navigate to="/#products" replace />} />
     <Route path="/launchmcp/" element={<LaunchMCPPage />} />
     <Route path="/lawyerlab/" element={<LawyerLabPage />} />
     <Route path="/mcp/" element={<McpLanding />} />
@@ -32,7 +32,7 @@ export function AppRoutes() {
     <Route path="/products/legalx/" element={<Navigate to="/legalx/" replace />} />
     <Route path="/products/aliaser/" element={<Navigate to="/aliaser/" replace />} />
     <Route path="/products/lawlibrarymcp/" element={<Navigate to="/lawlibrarymcp/" replace />} />
-    <Route path="/products/draftsperson/" element={<Navigate to="/draftsperson/" replace />} />
+    <Route path="/products/draftsperson/" element={<Navigate to="/#products" replace />} />
     <Route path="/products/launchmcp/" element={<Navigate to="/launchmcp/" replace />} />
     <Route path="/products/lawyerlab/" element={<Navigate to="/lawyerlab/" replace />} />
     <Route path="/products/mcp/" element={<Navigate to="/mcp/" replace />} />

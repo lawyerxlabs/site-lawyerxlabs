@@ -59,15 +59,6 @@ export const COMPANY_ROUTE_META: RouteMeta[] = [
     imageAlt: "LawLibraryMCP precedent library workflow overview.",
   },
   {
-    slug: "draftsperson",
-    title: "Draftsperson — LawyerLabs",
-    description: "Turn interview notes or transcripts into a separate working draft so lawyers can check dates, attribution and uncertainty before keeping a line.",
-    image: "product-media/draftsperson/03-draft-review.png",
-    imageWidth: 1440,
-    imageHeight: 1000,
-    imageAlt: "Draftsperson beta workspace showing a separate generated draft ready for lawyer review.",
-  },
-  {
     slug: "data-and-costs",
     title: "Your data & costs — LawyerLabs",
     description: "Open-source-first tools, real exports, and clear economics: understand where your firm’s data lives, which AI services see it, and what it costs to leave.",
