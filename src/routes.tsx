@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes, useLocation } from "react-router-dom"
 import App from "./App"
 import { Shell } from "./components/Shell"
 import { JobPlayground } from "./pages/JobPlayground"
@@ -9,7 +9,12 @@ import { AccessPending, Login } from "./pages/Auth"
 import { surface } from "./surface"
 import { TierProvider } from "./lib/useTier"
 import type { WorkflowId } from "./lib/workflows"
-import { AboutCompany, AliaserPage, CompanyHome, CompanyNotFound, DataAndCosts, LawLibraryPage, LegalXPage, LinchPinPage, LaunchMCPPage, LawyerLabPage, McpLanding, SetupPage } from "./pages/Umbrella"
+import { AboutCompany, CompareCosts, AliaserPage, CompanyHome, CompanyNotFound, LawLibraryPage, LegalXPage, LinchPinPage, LaunchMCPPage, LawyerLabPage, McpLanding, OurApproach, SetupPage } from "./pages/Umbrella"
+
+function RedirectToOurApproach() {
+  const { hash } = useLocation()
+  return <Navigate to={`/our-approach/${hash}`} replace />
+}
 
 function Mvp() {
   return <App />
@@ -36,7 +41,9 @@ export function AppRoutes() {
     <Route path="/products/launchmcp/" element={<Navigate to="/launchmcp/" replace />} />
     <Route path="/products/lawyerlab/" element={<Navigate to="/lawyerlab/" replace />} />
     <Route path="/products/mcp/" element={<Navigate to="/mcp/" replace />} />
-    <Route path="/data-and-costs/" element={<DataAndCosts />} />
+    <Route path="/our-approach/" element={<OurApproach />} />
+    <Route path="/compare-costs/" element={<CompareCosts />} />
+    <Route path="/data-and-costs/" element={<RedirectToOurApproach />} />
     <Route path="/setup/" element={<SetupPage />} />
     <Route path="/about/" element={<AboutCompany />} />
     {surface.id === "lawyerlab" && <>

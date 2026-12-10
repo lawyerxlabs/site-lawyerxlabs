@@ -551,6 +551,21 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
 .company-compare tbody td { width: 39%; color: var(--ll-ink-2); }
 .company-compare tbody td.company-compare-own { background: var(--ll-info-surface); color: var(--ll-ink); font-weight: 500; }
 .company-compare-note { margin: 18px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.65; }
+.company-compare-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
+
+/* Our approach two-column explainer + comparison table layout. */
+.approach-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: 32px; align-items: start; }
+.approach-copy { min-width: 0; }
+.approach-copy p:not(.eyebrow) { margin: 16px 0 0; }
+.approach-extra { margin: 16px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.65; }
+.approach-table-wrap { margin-top: 0; }
+.approach-compare tbody th { width: 24%; }
+.approach-compare tbody td { width: 38%; }
+.approach-scope-note { margin: 0; padding: 18px 22px; border-left: 3px solid var(--ll-rule); border-radius: 0 8px 8px 0; background: var(--ll-page); color: var(--ll-ink-2); font-size: var(--ll-step-1); line-height: 1.7; }
+.approach-scope-note strong { color: var(--ll-primary); }
+@media (max-width: 960px) {
+  .approach-grid { grid-template-columns: 1fr; gap: 24px; }
+}
 @media (max-width: 720px) {
   .company-compare-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; }
   .company-compare, .company-compare tbody { display: block; }
@@ -870,3 +885,26 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
   .showcase-products .showcase-tab:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) { .product-showcase .showcase-views { grid-template-columns: 1fr; } }
+
+.cost-calculator { margin-top: 28px; }
+.cost-calculator-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 24px; }
+.cost-calculator-example-note { flex-basis: 100%; margin: 4px 0 0; padding: 10px 14px; border-left: 3px solid var(--ll-primary); border-radius: 0 8px 8px 0; background: var(--ll-info-surface); color: var(--ll-ink-2); font-size: var(--ll-step-1); line-height: 1.6; }
+.cost-calculator-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.cost-calculator-group { margin: 0; padding: 24px; border: 1px solid var(--ll-hairline); border-radius: 12px; background: var(--background); }
+.cost-calculator-group legend { padding: 0 6px; color: var(--ll-primary); font-family: var(--ll-font-serif); font-size: var(--ll-step-4); font-weight: 500; }
+.cost-calculator-group-note { margin: 6px 0 20px; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.6; }
+.cost-calculator-group-fields { display: grid; gap: 18px; }
+.cost-calculator-field .ll-input { display: block; width: 100%; margin-top: 8px; }
+.cost-calculator-field p { margin: 6px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-0); line-height: 1.55; }
+.cost-calculator-results { margin-top: 32px; padding: 28px; border: 1px solid var(--ll-rule); border-radius: 12px; background: var(--ll-surface); }
+.cost-calculator-results h3 { margin: 0; color: var(--ll-ink); font-family: var(--ll-font-serif); font-size: var(--ll-step-4); font-weight: 500; }
+.cost-calculator-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+.cost-calculator-summary strong { color: var(--ll-primary); font-size: var(--ll-step-3); }
+.cost-calculator-footnote { margin: 20px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-0); line-height: 1.6; }
+.cost-calculator-next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+.cost-calculator-next p { margin: 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.6; max-width: 56ch; }
+@media (max-width: 780px) {
+  .cost-calculator-groups { grid-template-columns: 1fr; }
+  .cost-calculator-summary { grid-template-columns: 1fr; }
+  .cost-calculator-group { padding: 18px; }
+}

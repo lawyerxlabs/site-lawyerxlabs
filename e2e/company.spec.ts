@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 
 test.use({ actionTimeout: 15_000, screenshot: "only-on-failure" })
 
-const pages = ["/", "/linchpin/", "/legalx/", "/aliaser/", "/lawlibrarymcp/", "/data-and-costs/", "/about/", "/setup/"]
+const pages = ["/", "/linchpin/", "/legalx/", "/aliaser/", "/lawlibrarymcp/", "/our-approach/", "/compare-costs/", "/about/", "/setup/"]
 
 for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
   test.describe(`${viewport.width}px company pages`, () => {
@@ -40,6 +40,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
         const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()
         expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`), path).toEqual([])
         if (path === "/") await page.screenshot({ path: `/tmp/lawyerlabs-home-${viewport.width}.png`, fullPage: true })
+        if (path === "/our-approach/") await page.screenshot({ path: `/tmp/lawyerlabs-approach-${viewport.width}.png`, fullPage: true })
+        if (path === "/compare-costs/") await page.screenshot({ path: `/tmp/lawyerlabs-compare-${viewport.width}.png`, fullPage: true })
         if (path === "/setup/") await page.screenshot({ path: `/tmp/lawyerlabs-setup-${viewport.width}.png`, fullPage: true })
       }
       expect(errors).toEqual([])

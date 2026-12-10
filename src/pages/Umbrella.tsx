@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { PRODUCT_STORIES, type ProductId } from "@/lib/productStories"
 
+import { CostCalculator } from "@/components/CostCalculator"
+
 const offerings = Object.values(PRODUCT_STORIES)
 
 // Document-tool policy/commitment routes belong to the LawyerLab surface; link to lawyerlab.ca from other surfaces.
@@ -24,7 +26,8 @@ const pageTitles: Record<string, string> = {
   "/": "Practical tools for law firms", "/linchpin": "LinchPin",
   "/legalx": "LegalX", "/aliaser": "Aliaser", "/lawlibrarymcp": "LawLibraryMCP",
   "/launchmcp": "LaunchMCP", "/lawyerlab": "LawyerLab", "/mcp": "MCP",
-  "/data-and-costs": "Your data & costs", "/setup": "Get setup help", "/about": "About",
+  "/our-approach": "Our approach", "/compare-costs": "Compare your costs",
+  "/data-and-costs": "Our approach", "/setup": "Get setup help", "/about": "About",
 }
 
 const productPaths = new Set(["/linchpin", "/legalx", "/aliaser", "/lawlibrarymcp", "/launchmcp", "/lawyerlab", "/mcp"])
@@ -65,7 +68,8 @@ function CompanyShell({ children, home = false, titleOverride }: { children: Rea
       <CompanyHomeLink className="brand" ariaLabel="LawyerLabs home"><strong>LawyerLabs</strong></CompanyHomeLink>
       <nav className="site-nav" aria-label="Primary">
         <CompanyHomeLink hash="#products" className={productsSection ? "active" : undefined}>Products</CompanyHomeLink>
-        <NavLink to="/data-and-costs/">Your data &amp; costs</NavLink>
+        <NavLink to="/our-approach/">Our approach</NavLink>
+        <NavLink to="/compare-costs/">Compare costs</NavLink>
         <NavLink to="/about/">About</NavLink>
       </nav>
       <NavLink to="/setup/" className={({ isActive }) => `company-setup-link${isActive ? " active" : ""}`}>Get setup help</NavLink>
@@ -80,7 +84,8 @@ function CompanyShell({ children, home = false, titleOverride }: { children: Rea
         <nav className="company-footer-group" aria-label="Explore">
           <p className="company-footer-heading">Explore</p>
           <CompanyHomeLink hash="#products">Products</CompanyHomeLink>
-          <Link to="/data-and-costs/">Your data &amp; costs</Link>
+          <Link to="/our-approach/">Our approach</Link>
+          <Link to="/compare-costs/">Compare costs</Link>
           <Link to="/about/">About</Link>
           <Link to="/setup/">Get setup help</Link>
         </nav>
@@ -280,14 +285,17 @@ export function CompanyHome() {
         <li>You pick the best tool for each job, not the one holding your files hostage.</li>
         <li>You decide when your firm upgrades—and what it pays.</li>
       </ul>
-      <p className="company-section-link"><Link to="/data-and-costs/">Explore your data and cost choices →</Link></p>
+      <p className="company-section-link"><Link to="/our-approach/">Read our full approach →</Link></p>
     </section>
     <section className="company-section landing-section">
       <p className="eyebrow">Renting vs. owning</p>
       <h2>Compare the two models.</h2>
       <ModelComparison />
       <p className="company-compare-note">Server hosting, external AI usage, and optional setup or maintenance are paid transparently and never bundled as a condition of keeping your data.</p>
-      <p className="company-section-link"><Link to="/data-and-costs/#costs">See how the costs fit together →</Link></p>
+      <div className="company-compare-links">
+        <Link to="/compare-costs/">Compare the costs for your firm →</Link>
+        <Link to="/our-approach/#costs">See how ownership, security and support work →</Link>
+      </div>
     </section>
     <section className="company-closing"><p className="eyebrow">Ready to begin</p><h2>Start with step one.</h2><SetupLink>Schedule a call</SetupLink></section>
   </div></CompanyShell>
@@ -324,22 +332,172 @@ export function LegalXPage() { return <ProductStoryPage id="legalx" /> }
 export function AliaserPage() { return <ProductStoryPage id="aliaser" /> }
 export function LawLibraryPage() { return <ProductStoryPage id="lawlibrarymcp" /> }
 
-export function DataAndCosts() {
-  return <CompanyShell><PageIntro eyebrow="Understand the choices" title="Your data. Your choices. Your running costs."><p>Before adopting a tool, understand where the information goes, what the firm controls and what it takes to keep the tool running.</p></PageIntro>
-    <section className="company-section landing-section"><h2>Where will your firm’s data live?</h2><p>Our approach favours open-source software where possible and tools a firm can run on a server it controls. That may be a rented server; it does not have to be a machine in your office.</p><p>Availability varies by product. A public demo or hosted connection does not establish that the same service is available on your server. Confirm the actual deployment and licence before setup.</p></section>
-    <section className="company-section company-tint landing-section"><h2>What reaches an AI service?</h2><p>A firm-hosted tool may still send selected information to an external AI provider. Identify which provider receives a request, what it contains, and which terms apply. Hosting location alone does not answer those questions.</p><p>Review document permissions, user access, logs, backups and retention as part of your setup. Aliaser’s <DocumentToolLink path="/commitments/">document-processing commitments</DocumentToolLink> describe that workflow; they are not guarantees for every product.</p></section>
-    <section className="company-section landing-section"><h2>What can you take when you leave?</h2><p>Evaluate any tool by what it costs to leave, not just what it does today. Our open-source-first approach favours open formats, clean exports and core software that keeps running without artificial exit barriers.</p><p>Before your firm commits, we walk through which documents, records and settings export cleanly, in which formats, and what licences or third-party dependencies apply. We do not promise identical portability across every tool.</p></section>
-    <section id="costs" className="company-section company-tint landing-section"><h2>Separate the software from its running costs.</h2><CostStatement /><dl className="company-costs"><div><dt>Core software</dt><dd>Confirm what the chosen version and licence include without an ongoing LawyerLabs subscription.</dd></div><div><dt>Hosting and AI usage</dt><dd>Servers, storage and AI providers may charge ongoing or usage-based fees.</dd></div><div><dt>Setup and optional services</dt><dd>Agree the scope and cost of installation, maintenance, support or additions before proceeding.</dd></div></dl><p>Open source does not mean there are no running costs, and optional paid services do not need to become a condition of using the core tools.</p></section>
-    <section className="company-section landing-section"><h2>Work through the choices for one tool.</h2><p>Start with the product you’re considering. We’ll discuss the setup, the information it handles and the responsibilities your firm would retain.</p><SetupLink>Ask about your setup</SetupLink></section>
+export function CompareCosts() {
+  return <CompanyShell>
+    <PageIntro eyebrow="Compare your costs" title="What would ownership cost your firm?">
+      <p>Compare what your firm spends today on practice management, AI tools and email or CRM with the setup and running costs of a firm-controlled stack.</p>
+    </PageIntro>
+    <section className="company-section landing-section">
+      <h2>Build your firm’s estimate.</h2>
+      <p>All amounts are in Canadian dollars, before tax. Start from our editable 5-lawyer example or enter your own bills and quotes. These are planning estimates, not LawyerLabs prices or a quote.</p>
+      <p>Compare equivalent capabilities on both sides: keep any subscriptions you still need in the proposed budget, and include internal staff time in setup and maintenance. Your entries stay in this page’s memory and are never saved or sent to a server.</p>
+      <CostCalculator showDiscussLink />
+    </section>
+    <section className="company-section company-tint landing-section">
+      <h2>Check what the budget includes.</h2>
+      <p>A lower total is useful only if the setup covers the work your firm actually needs. Review product availability, open-source licences, migration, training, backups and who handles updates or incidents before deciding.</p>
+      <p>Actual AI usage, hosting needs and support fees can change over time. This estimate excludes tax, inflation, financing and unverified productivity claims.</p>
+      <p className="company-section-link"><Link to="/our-approach/">Read our approach to ownership, security and support →</Link></p>
+    </section>
   </CompanyShell>
 }
+
+interface ApproachSection {
+  id: string
+  eyebrow: string
+  title: string
+  body: string[]
+  rows: readonly { question: string; saas: string; ours: string }[]
+  tint?: boolean
+  extra?: ReactNode
+}
+
+const approachSections: ApproachSection[] = [
+  {
+    id: "ownership",
+    eyebrow: "Ownership",
+    title: "What belongs to your firm?",
+    body: [
+      "Over years of practice, your firm’s real value accumulates in its precedents, clauses, matter history and way of working. Our approach keeps that asset on infrastructure you control—using open-source core tools and open formats so your firm can inspect, adapt and leave without vendor permission.",
+    ],
+    rows: [
+      { question: "Where it runs", saas: "On the vendor’s hosted platform under recurring subscription terms.", ours: "On a cloud server or infrastructure your firm controls." },
+      { question: "Your know-how & exports", saas: "Export depth and post-cancellation access depend on the vendor and plan.", ours: "Records and precedents stay in standard formats with export paths confirmed before setup." },
+      { question: "Who can change it", saas: "Limited to the vendor’s roadmap and configuration toggles.", ours: "Open-source core components can be inspected and adapted by any qualified developer." },
+      { question: "If you stop paying", saas: "Continued access depends on active subscription terms.", ours: "Core open-source tools keep running on your server; only third-party hosting, AI usage or optional paid services carry separate terms." },
+    ],
+  },
+  {
+    id: "security",
+    eyebrow: "Security",
+    title: "Who protects the information?",
+    tint: true,
+    body: [
+      "Hosting location alone does not guarantee security. Real protection comes from user access controls, software updates, tested backups, incident recovery and clear boundaries around what reaches external AI services.",
+    ],
+    extra: <p className="approach-extra">For document redaction, Aliaser’s <DocumentToolLink path="/commitments/">document-processing commitments</DocumentToolLink> describe that specific workflow; terms for other products are confirmed separately during setup.</p>,
+    rows: [
+      { question: "Who manages security", saas: "The vendor secures its platform; your firm manages users and permissions.", ours: "Your firm chooses an operator—internal staff or your IT provider—with clear responsibility for updates and access." },
+      { question: "What reaches an AI service", saas: "Follows the vendor’s bundled AI provider and data-handling terms.", ours: "Your firm chooses which AI providers connect, what information leaves the server and under which terms." },
+      { question: "Backups & recovery", saas: "Governed by the vendor’s backup, retention and recovery commitments.", ours: "Backups, retention schedules and recovery tests are assigned explicitly to your chosen operator before go-live." },
+    ],
+  },
+  {
+    id: "costs",
+    eyebrow: "Cost",
+    title: "What will you actually pay?",
+    body: [
+      "Open source does not mean zero running costs. Our model separates the software licence from the actual cost of running it—so you pay directly for infrastructure, AI usage and the setup or support you choose, rather than paying per-seat rent forever.",
+    ],
+    extra: <p className="company-section-link"><Link to="/compare-costs/">Could your firm save? Compare your costs →</Link></p>,
+    rows: [
+      { question: "Software licences", saas: "Recurring per-user or tiered plan fees every month.", ours: "Open-source core software with no mandatory monthly LawyerLabs subscription; any optional paid modules are priced separately." },
+      { question: "Hosting & AI usage", saas: "Bundled into vendor plans with usage caps or seat markups.", ours: "Paid directly at cost to your chosen server host and AI providers." },
+      { question: "Setup & ongoing work", saas: "Migration, training, add-ons and priority support often cost extra.", ours: "Scoped upfront for installation, migration, training and your chosen maintenance provider." },
+    ],
+  },
+  {
+    id: "scalability",
+    eyebrow: "Scalability",
+    title: "What changes as your firm grows?",
+    tint: true,
+    body: [
+      "Adding a lawyer or clerk does not have to multiply your core software bill—but growing files, matters and AI volume still requires planning server capacity, storage and administration.",
+    ],
+    rows: [
+      { question: "Adding people", saas: "Each new lawyer, clerk or assistant typically adds another paid seat.", ours: "Core open-source tools carry no per-seat fee; only third-party tools priced per user scale by headcount." },
+      { question: "More files or AI use", saas: "Governed by vendor plan tiers, storage quotas and AI credit limits.", ours: "Scale server capacity, backups and direct AI API budgets as actual usage grows." },
+      { question: "Expanding the setup", saas: "Limited to the vendor’s upgrades, add-ons and marketplace.", ours: "Extend or integrate new workflows with your chosen technical provider." },
+    ],
+  },
+  {
+    id: "support",
+    eyebrow: "Support",
+    title: "You choose who keeps it running.",
+    body: [
+      "Self-hosting does not mean managing servers yourself. Most 3–10 lawyer firms already have an IT provider they trust—or want a clear support arrangement before going live. You stay free to choose who maintains your tools, without being locked into LawyerLabs for ongoing support.",
+    ],
+    rows: [
+      { question: "Who supports it", saas: "The software vendor under its support plan, sometimes alongside your IT provider.", ours: "Your firm’s own IT provider or qualified staff. LawyerLabs support applies only where explicitly agreed." },
+      { question: "Who maintains updates", saas: "The vendor operates and pushes platform updates on its own schedule.", ours: "Your chosen operator owns updates, backups, access and monitoring on a schedule agreed before launch." },
+      { question: "When something breaks", saas: "Escalation and response times depend on your subscription tier.", ours: "Incident ownership, response expectations and fees are agreed directly with your chosen technical provider." },
+    ],
+  },
+]
+
+export function OurApproach() {
+  return <CompanyShell>
+    <PageIntro eyebrow="Our approach" title="Understand what your firm controls—and what it takes to run.">
+      <p>Your firm’s value rests on keeping ownership of its precedents, matter history and data. Compare traditional SaaS with our approach across ownership, security, cost, growth and support.</p>
+    </PageIntro>
+    <section className="company-section landing-section">
+      <h2>How a firm-controlled setup works.</h2>
+      <p>Your firm can run supported tools on infrastructure it controls and choose who maintains them. That server can be rented cloud infrastructure—it does not need to be a machine in your office. Because firm-controlled tools still bring real choices about hosting, security, backups and external AI providers, we walk through every responsibility and agree scope before work begins.</p>
+    </section>
+    {approachSections.map(section => (
+      <section key={section.id} id={section.id} className={`company-section${section.tint ? " company-tint" : ""} landing-section`}>
+        <div className="approach-grid">
+          <div className="approach-copy">
+            <p className="eyebrow">{section.eyebrow}</p>
+            <h2>{section.title}</h2>
+            {section.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {section.extra}
+          </div>
+          <div className="company-compare-wrap approach-table-wrap">
+            <table className="company-compare approach-compare" aria-label={`${section.eyebrow}: Traditional SaaS versus Our approach`}>
+              <thead>
+                <tr>
+                  <th scope="col">Question</th>
+                  <th scope="col">Traditional SaaS</th>
+                  <th scope="col" className="company-compare-own">Our approach</th>
+                </tr>
+              </thead>
+              <tbody>
+                {section.rows.map(row => (
+                  <tr key={row.question}>
+                    <th scope="row">{row.question}</th>
+                    <td data-label="Traditional SaaS">{row.saas}</td>
+                    <td data-label="Our approach" className="company-compare-own">{row.ours}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    ))}
+    <section className="company-section landing-section">
+      <p className="approach-scope-note"><strong>Scope and honesty note:</strong> Exact deployment options, open-source licences, export formats, optional paid modules and third-party hosting or AI terms vary by product and are confirmed in writing before setup. Self-hosting does not automatically guarantee lower costs or stronger security—clear ownership of backups, updates and support is agreed as part of every setup.</p>
+    </section>
+    <section className="company-section company-tint landing-section">
+      <h2>Start with one useful tool.</h2>
+      <p>Tell us about the work your firm wants to improve. We’ll walk through available products, deployment choices, responsibilities and realistic running costs before you commit.</p>
+      <div className="landing-cta">
+        <SetupLink>Talk about setup</SetupLink>
+        <Button asChild variant="secondary"><Link to="/compare-costs/">Compare your costs</Link></Button>
+      </div>
+    </section>
+  </CompanyShell>
+}
+
+export function DataAndCosts() { return <OurApproach /> }
 
 export function SetupPage() {
   const [params] = useSearchParams()
   const product = offerings.find(item => item.slug === params.get("product"))
   return <CompanyShell><PageIntro eyebrow="Supported setup" title="Start with one useful tool."><p>You do not have to work out the setup alone. Tell us about the work your firm wants to improve and the tool you’re considering.</p></PageIntro>
     <section className="company-section landing-section"><h2>{product ? `Let’s talk about ${product.name}.` : "Choose the work to start with."}</h2><p>Supported setup is part of the LawyerLabs offer across LawLibraryMCP, LegalX, Aliaser and LinchPin. The conversation helps establish fit, current availability and what your firm would need.</p><ul className="company-list"><li>The task your lawyers want to complete more efficiently.</li><li>Your current tools, firm size and who will use the product.</li><li>Your hosting preferences and which AI services you are willing to use.</li><li>Who will handle access, backups, updates and support.</li></ul><p>You can describe the work without sending client files or confidential precedents.</p></section>
-    <section className="company-section company-tint landing-section"><h2>Agree the scope before setup.</h2><p>We’ll work through the selected product, responsibilities, deliverables and costs before work begins. Availability, timing and ongoing support are agreed for the particular setup.</p><p>Setup support concerns the selected products. It does not promise custom development, a managed service or an ongoing support contract.</p><Link to="/data-and-costs/">Understand data and running costs →</Link></section>
+    <section className="company-section company-tint landing-section"><h2>Agree the scope before setup.</h2><p>We’ll work through the selected product, responsibilities, deliverables and costs before work begins. Availability, timing and ongoing support are agreed for the particular setup.</p><p>Setup support concerns the selected products. It does not promise custom development, a managed service or an ongoing support contract.</p><Link to="/our-approach/">Understand our approach to ownership, security and costs →</Link></section>
     <section id="schedule" className="company-section landing-section"><h2>Schedule a call</h2><div className="company-contact-placeholder"><p className="eyebrow">Online scheduling coming soon</p><p>Call booking will be available here shortly.</p><p>Please do not submit client information or confidential documents.</p></div></section>
   </CompanyShell>
 }
@@ -347,7 +505,7 @@ export function SetupPage() {
 export function AboutCompany() {
   return <CompanyShell><PageIntro eyebrow="About LawyerLabs" title="About LawyerLabs"><p>Practical tools and supported setup for law firms bringing AI into their work.</p></PageIntro>
     <section className="company-section landing-section"><h2>Built around the realities of a smaller firm.</h2><p>In a firm of 3–10 lawyers, the people doing legal work often also make the technology decisions. A useful tool needs to fit the work, the budget and the firm’s responsibilities for its information.</p><p>LawyerLabs helps firms explore tools for practice management, research and preparation, then work through what adopting one would involve.</p></section>
-    <section className="company-section company-tint landing-section"><h2>Why we commit to open source.</h2><p>Open source is a structural choice, not a slogan. When client records and professional obligations are on the line, your firm should be able to inspect what runs on its server, hire any developer to extend it, and keep using its core tools without ongoing permission from a vendor.</p><p>Wherever a capable open-source application or standard format fits the work, we choose it first—combining our own open-core legal tools with proven open-source software rather than proprietary lock-in. Optional modules, hosting, AI usage and setup support stay clearly separated from your firm’s core ownership.</p><Link to="/data-and-costs/">Read about data, exports and costs →</Link></section>
+    <section className="company-section company-tint landing-section"><h2>Why we commit to open source.</h2><p>Open source is a structural choice, not a slogan. When client records and professional obligations are on the line, your firm should be able to inspect what runs on its server, hire any developer to extend it, and keep using its core tools without ongoing permission from a vendor.</p><p>Wherever a capable open-source application or standard format fits the work, we choose it first—combining our own open-core legal tools with proven open-source software rather than proprietary lock-in. Optional modules, hosting, AI usage and setup support stay clearly separated from your firm’s core ownership.</p><Link to="/our-approach/">Read our approach to ownership, security and costs →</Link></section>
     <section className="company-section landing-section"><h2>The lawyer’s judgment stays central.</h2><p>Tools can help organize work and bring useful information into view. The professional still checks the sources, reviews the output and decides what to use.</p><p>LawyerLabs provides products and product setup. Your firm remains responsible for its professional decisions.</p><div className="landing-cta"><Button asChild><CompanyHomeLink hash="#products">Explore products</CompanyHomeLink></Button><Button asChild variant="secondary"><Link to="/setup/">Talk about setup</Link></Button></div></section>
   </CompanyShell>
 }

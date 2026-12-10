@@ -23,6 +23,20 @@ export interface RouteMeta {
 
 export const COMPANY_ROUTE_META: RouteMeta[] = [
   {
+    slug: "our-approach",
+    title: "Our approach — LawyerLabs",
+    description: "Understand what your firm controls—and what it takes to run. Compare traditional SaaS with our approach across ownership, security, cost, scalability and support.",
+    image: "share-lawyerlab.png", imageWidth: 1200, imageHeight: 630,
+    imageAlt: "LawyerLabs — stop renting your filing cabinet.",
+  },
+  {
+    slug: "compare-costs",
+    title: "Compare your costs — LawyerLabs",
+    description: "Compare current software spending with the setup and ongoing costs of a firm-controlled alternative using editable assumptions or your own estimates.",
+    image: "share-lawyerlab.png", imageWidth: 1200, imageHeight: 630,
+    imageAlt: "LawyerLabs — practical tools for law firms.",
+  },
+  {
     slug: "linchpin",
     title: "LinchPin — LawyerLabs",
     description: "Your firm’s filing cabinet—on a server you control. Open-source practice management for clients, matters, tasks and files.",
@@ -57,15 +71,6 @@ export const COMPANY_ROUTE_META: RouteMeta[] = [
     imageWidth: 1440,
     imageHeight: 1000,
     imageAlt: "LawLibraryMCP precedent library workflow overview.",
-  },
-  {
-    slug: "data-and-costs",
-    title: "Your data & costs — LawyerLabs",
-    description: "Open-source-first tools, real exports, and clear economics: understand where your firm’s data lives, which AI services see it, and what it costs to leave.",
-    image: "share-lawyerlab.png",
-    imageWidth: 1200,
-    imageHeight: 630,
-    imageAlt: "LawyerLabs — stop renting your filing cabinet.",
   },
   {
     slug: "about",

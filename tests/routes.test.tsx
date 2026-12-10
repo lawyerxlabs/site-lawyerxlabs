@@ -29,7 +29,8 @@ describe("surface routes", () => {
     ["/linchpin/", "LinchPin"],
     ["/aliaser/", "Aliaser"],
     ["/lawlibrarymcp/", "LawLibraryMCP"],
-    ["/data-and-costs/", "Your data. Your choices. Your running costs."],
+    ["/our-approach/", "Understand what your firm controls—and what it takes to run."],
+    ["/compare-costs/", "What would ownership cost your firm?"],
     ["/setup/", "Start with one useful tool."],
     ["/about/", "About LawyerLabs"],
     ["/launchmcp/", "LaunchMCP"],
@@ -117,7 +118,7 @@ describe("surface routes", () => {
     expect(document.body.textContent).toContain("Start with step one.")
     expect(document.body.textContent).toContain("3–10 lawyers")
     const nav = document.querySelector('nav[aria-label="Primary"]')!
-    expect([...nav.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual(["/#products", "/data-and-costs/", "/about/"])
+    expect([...nav.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual(["/#products", "/our-approach/", "/compare-costs/", "/about/"])
     expect(document.querySelector('header a.company-setup-link')).toHaveAttribute("href", "/setup/")
     expect(nav.querySelector('a[href="/playground/"]')).toBeNull()
     expect(document.querySelector(".company-hero img")).toHaveAttribute("src", "/product-media/filing-cabinet.webp")
@@ -132,6 +133,18 @@ describe("surface routes", () => {
     expect(document.querySelector('footer nav[aria-label="Explore"]')).not.toBeNull()
     expect(document.querySelector('footer nav[aria-label="Information"]')).not.toBeNull()
     expect(document.querySelectorAll("main video")).toHaveLength(0)
+  })
+
+  it("redirects /data-and-costs/ to /our-approach/ while preserving hash anchors", async () => {
+    state.id = "lawyerlab"
+    const scrollIntoView = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoView
+    window.history.replaceState({}, "", "/data-and-costs/#costs")
+    render(<BrowserRouter><AppRoutes /><Location /></BrowserRouter>)
+    await waitFor(() => expect(document.querySelector("output")?.textContent).toBe("/our-approach/#costs"))
+    expect(document.querySelector("h1")?.textContent).toBe("Understand what your firm controls—and what it takes to run.")
+    expect(document.querySelectorAll(".approach-compare")).toHaveLength(5)
+    expect(scrollIntoView).toHaveBeenCalled()
   })
 
   it.each(["/products", "/products/", "/Products/", "/draftsperson/", "/products/draftsperson/"])("redirects retired route %s to the homepage products section", async (path) => {

@@ -26,6 +26,7 @@ For new or materially revised documents, record **Status**, **Scope/authority**,
 - [SMOKE-TEST.md](SMOKE-TEST.md) — post-deploy smoke test
 
 ## Design & branding
+- [our-approach-and-cost-comparison-brief.md](our-approach-and-cost-comparison-brief.md) — agreed Our approach page structure, comparison tables, and separate calculator lead flow; implementation partial and publication details open
 - [website-review-fix-list.md](website-review-fix-list.md) — tracked responsiveness fixes and product-by-product messaging, evidence and navigation assessment
 - [website-messaging-and-structure.md](website-messaging-and-structure.md) — owner-approved LawyerLabs positioning, homepage copy direction and internal-page architecture (2026-12-08); product claims require verification
 - [BRANDING.md](BRANDING.md) — brand rules
