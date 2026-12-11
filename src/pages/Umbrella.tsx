@@ -32,7 +32,7 @@ const pageTitles: Record<string, string> = {
 
 const productPaths = new Set(["/linchpin", "/legalx", "/aliaser", "/lawlibrarymcp", "/launchmcp", "/lawyerlab", "/mcp"])
 
-function CompanyShell({ children, home = false, titleOverride }: { children: ReactNode; home?: boolean; titleOverride?: string }) {
+function CompanyShell({ children, home = false, banded = false, titleOverride }: { children: ReactNode; home?: boolean; banded?: boolean; titleOverride?: string }) {
   const { pathname, hash } = useLocation()
   const navigationType = useNavigationType()
   const mainRef = useRef<HTMLElement>(null)
@@ -74,7 +74,7 @@ function CompanyShell({ children, home = false, titleOverride }: { children: Rea
       </nav>
       <NavLink to="/setup/" className={({ isActive }) => `company-setup-link${isActive ? " active" : ""}`}>Get setup help</NavLink>
     </header>
-    <main ref={mainRef} id="main" tabIndex={-1} className={`landing-main${home ? " company-home-main" : ""}`}>{children}</main>
+    <main ref={mainRef} id="main" tabIndex={-1} className={`landing-main${home ? " company-home-main" : banded ? " company-band-main" : ""}`}>{children}</main>
     <footer className="landing-footer company-footer">
       <div className="company-footer-brand">
         <CompanyHomeLink className="brand">LawyerLabs</CompanyHomeLink>
@@ -175,11 +175,12 @@ function CostStatement() {
   return <p>Our model is to keep core functionality usable without a mandatory monthly LawyerLabs subscription. Hosting and AI usage can carry ongoing charges. Setup, maintenance, support and optional additions may cost extra.</p>
 }
 
-function PageIntro({ eyebrow, title, media, children }: { eyebrow: string; title: string; media?: ReactNode; children: ReactNode }) {
-  return <section className={`company-hero landing-hero${media ? " company-hero--split" : ""}`}>
+function PageIntro({ eyebrow, title, media, banded = false, children }: { eyebrow: string; title: string; media?: ReactNode; banded?: boolean; children: ReactNode }) {
+  const hero = <section className={`company-hero landing-hero${media ? " company-hero--split" : ""}`}>
     <div className="company-hero-copy"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><div className="lede">{children}</div></div>
     {media && <div className="company-hero-media">{media}</div>}
   </section>
+  return banded ? <div className="company-hero-band">{hero}</div> : hero
 }
 
 const cabinetVisual = <img
@@ -188,6 +189,14 @@ const cabinetVisual = <img
   alt="A deep-navy four-drawer filing cabinet with its top drawer open, revealing neatly organized cream and pale-blue folders, and a brass key in the lock."
   width="543"
   height="853"
+/>
+
+const keysVisual = <img
+  className="company-keys-art"
+  src="/product-media/firm-keys.webp"
+  alt="Three brushed-brass keys and two matte deep-navy leather key tags on a heavy brass ring."
+  width="680"
+  height="437"
 />
 
 const modelComparison = [
@@ -333,8 +342,8 @@ export function AliaserPage() { return <ProductStoryPage id="aliaser" /> }
 export function LawLibraryPage() { return <ProductStoryPage id="lawlibrarymcp" /> }
 
 export function CompareCosts() {
-  return <CompanyShell>
-    <PageIntro eyebrow="Compare your costs" title="What would ownership cost your firm?">
+  return <CompanyShell banded>
+    <PageIntro banded eyebrow="Compare your costs" title="What would ownership cost your firm?">
       <p>Compare what your firm spends today on practice management, AI tools and email or CRM with the setup and running costs of a firm-controlled stack.</p>
     </PageIntro>
     <section className="company-section landing-section">
@@ -436,8 +445,8 @@ const approachSections: ApproachSection[] = [
 ]
 
 export function OurApproach() {
-  return <CompanyShell>
-    <PageIntro eyebrow="Our approach" title="Understand what your firm controls—and what it takes to run.">
+  return <CompanyShell banded>
+    <PageIntro banded media={keysVisual} eyebrow="Our approach" title="Understand what your firm controls—and what it takes to run.">
       <p>Your firm’s value rests on keeping ownership of its precedents, matter history and data. Compare traditional SaaS with our approach across ownership, security, cost, growth and support.</p>
     </PageIntro>
     <section className="company-section landing-section">
