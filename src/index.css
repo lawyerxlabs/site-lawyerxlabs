@@ -470,12 +470,12 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
 
 /* Public site: quiet editorial hierarchy for cautious professional readers. */
 .landing-main { width: min(var(--ll-width-content), calc(100% - 2 * var(--ll-gutter))); margin: 0 auto; padding: 56px 0 48px; flex: 1; }
-.company-site .landing-main { width: min(var(--ll-width-wide), calc(100% - 2 * var(--ll-gutter))); }
+.company-site .landing-main { width: min(var(--ll-width-content), calc(100% - 2 * var(--ll-gutter))); }
 .company-site .company-home-main { width: 100%; padding-top: 0; padding-bottom: 0; }
 .company-site .company-home-main + .landing-footer { margin-top: 0; }
 .company-hero-band { width: 100%; padding: 56px var(--ll-gutter) 64px; background: linear-gradient(180deg, var(--ll-page) 0%, color-mix(in srgb, var(--ll-surface) 58%, var(--ll-info-surface)) 100%); border-bottom: 1px solid var(--ll-rule); }
 .company-hero-band .company-hero { margin-top: 0; padding-bottom: 0; border-bottom: 0; }
-.company-hero { max-width: var(--ll-width-wide); margin: 8px auto 0; padding-bottom: 36px; border-bottom: 1px solid var(--ll-hairline); text-align: left; }
+.company-hero { max-width: var(--ll-width-content); margin: 8px auto 0; padding-bottom: 36px; border-bottom: 1px solid var(--ll-hairline); text-align: left; }
 .company-hero--split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr); gap: 40px; align-items: center; }
 .company-hero-copy { min-width: 0; }
 .company-hero-media { display: flex; justify-content: center; align-items: center; min-width: 0; }
@@ -485,12 +485,12 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
 .company-hero-detail { max-width: var(--ll-width-narrow); margin: 16px 0 0; color: var(--ll-ink-2); line-height: 1.65; }
 .company-hero-payoff { margin: 22px 0 0; color: var(--ll-primary); font-size: var(--ll-step-2); font-weight: 600; line-height: 1.5; }
 .company-audience { margin: 8px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); }
-.company-section { max-width: var(--ll-width-wide); margin-inline: auto; }
+.company-section { max-width: var(--ll-width-content); margin-inline: auto; }
 .company-site .company-section > p { max-width: var(--ll-width-narrow); color: var(--ll-ink-2); line-height: 1.75; }
 .company-site .company-section a:not(.ll-button) { color: var(--ll-accent); text-underline-offset: 4px; }
 .company-site .company-section .landing-cta { justify-content: flex-start; flex-wrap: wrap; }
 .company-site .company-hero + .company-section { margin-top: 48px; }
-.company-home > section:not(.company-closing) { width: min(var(--ll-width-wide), calc(100% - 2 * var(--ll-gutter))); }
+.company-home > section:not(.company-closing) { width: min(var(--ll-width-content), calc(100% - 2 * var(--ll-gutter))); }
 .company-home > .company-hero-band + section { margin-top: 64px; }
 .company-home > section + section { margin-top: 64px; }
 .company-site a:focus-visible { outline: 3px solid var(--ll-focus-ring); outline-offset: 4px; }
@@ -553,14 +553,15 @@ a.sidebar-item:hover, button.sidebar-item:hover:not(:disabled), .sidebar-item.ac
 .company-compare-note { margin: 18px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.65; }
 .company-compare-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
 
-/* Our approach two-column explainer + comparison table layout. */
-.approach-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: 32px; align-items: start; }
+/* Our approach two-column explainer + comparison table layout (1:2 ratio). */
+.approach-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; align-items: start; }
 .approach-copy { min-width: 0; }
 .approach-copy p:not(.eyebrow) { margin: 16px 0 0; }
 .approach-extra { margin: 16px 0 0; color: var(--ll-ink-3); font-size: var(--ll-step-1); line-height: 1.65; }
 .approach-table-wrap { margin-top: 0; }
-.approach-compare tbody th { width: 24%; }
-.approach-compare tbody td { width: 38%; }
+.approach-compare th, .approach-compare td { padding: 14px 16px; }
+.approach-compare tbody th { width: 22%; }
+.approach-compare tbody td { width: 39%; }
 .approach-scope-note { margin: 0; padding: 18px 22px; border-left: 3px solid var(--ll-rule); border-radius: 0 8px 8px 0; background: var(--ll-page); color: var(--ll-ink-2); font-size: var(--ll-step-1); line-height: 1.7; }
 .approach-scope-note strong { color: var(--ll-primary); }
 @media (max-width: 960px) {
